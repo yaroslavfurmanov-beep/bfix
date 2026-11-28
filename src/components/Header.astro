@@ -1,13 +1,14 @@
 ---
+import { asset } from '../lib/asset';
 import logo from '../icons/logo.svg?raw';
 import paperplane from '../icons/paperplane.svg?raw';
 import phone from '../icons/phone.svg?raw';
 
 const nav = [
-  { label: 'Services', href: '#services' },
-  { label: 'Portfolio', href: '#works' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'About me', href: '#about-me' },
+  { label: 'Services', href: `${asset('/')}#services` },
+  { label: 'Portfolio', href: asset('/portfolio/') },
+  { label: 'Reviews', href: `${asset('/')}#reviews` },
+  { label: 'About me', href: `${asset('/')}#about-me` },
 ];
 const promo = Array.from({ length: 14 });
 ---
@@ -16,7 +17,7 @@ const promo = Array.from({ length: 14 });
     <nav class="header__nav" aria-label="Main">
       {nav.map((n) => <a class="t-label link" href={n.href}>{n.label}</a>)}
     </nav>
-    <a class="header__logo" href="#top" aria-label="BFIX — home">
+    <a class="header__logo" href={asset('/')} aria-label="BFIX — home">
       <svg class="header__tab" viewBox="0 0 119 76" preserveAspectRatio="none" aria-hidden="true"><path d="M13.34 0L0 13.37V76H104.5L118.84 61.83V0H13.34Z" /></svg>
       <span class="header__mark" set:html={logo} />
     </a>
@@ -47,7 +48,7 @@ const promo = Array.from({ length: 14 });
   </div>
 </div>
 
-<a class="promo" href="#contact" aria-label="10% off your first job — fill in the request form">
+<a class="promo" href={`${asset('/')}#contact`} aria-label="10% off your first job — fill in the request form">
   <div class="promo__track" aria-hidden="true">
     {[0, 1].map(() => (
       <div class="promo__group">

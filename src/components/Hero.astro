@@ -30,7 +30,7 @@ import phone from '../icons/phone.svg?raw';
       <p class="hero__stats t-h3" data-hero-item>3 years / 110+ jobs</p>
     </div>
     <div class="hero__actions" data-hero-item>
-      <Button href="#works" variant="orange" class="btn--white"><Fragment set:html={eye} />Portfolio</Button>
+      <Button href={asset("/portfolio/")} variant="orange" class="btn--white"><Fragment set:html={eye} />Portfolio</Button>
       <div class="hero__call">
         <Button href="tel:+15619386333" variant="outline-light" width={187}><Fragment set:html={phone} />Take a call</Button>
         <p class="hero__note"><b>10% off</b> your first job</p>

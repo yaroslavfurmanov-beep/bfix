@@ -88,7 +88,7 @@ const bricksB: [number, number][] = [[1190, -30], [1372, -30], [1281, 35], [1190
       <ul class="top__grid m-rail" aria-label="Top jobs, swipe for more">
         {top.map((t) => (
           <li class="top__item" data-reveal>
-            <a class="top__media" href="#works">
+            <a class="top__media" href={asset("/portfolio/")}>
               <img class="cut" src={t.img} alt={t.title} width="290" height="190" loading="lazy" />
             </a>
             <p class="t-label top__tag">{t.tag}</p>

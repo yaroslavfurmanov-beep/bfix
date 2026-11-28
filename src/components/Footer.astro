@@ -1,14 +1,15 @@
 ---
+import { asset } from '../lib/asset';
 import logo from '../icons/logo2.svg?raw';
 import rabbit from '../icons/rabbittask.svg?raw';
 import facebook from '../icons/facebook.svg?raw';
 import instagram from '../icons/instagram-fill.svg?raw';
 
 const pages = [
-  { label: 'why me?', href: '#about' },
-  { label: 'services', href: '#services' },
-  { label: 'portfolio', href: '#works' },
-  { label: 'reviews', href: '#reviews' },
+  { label: 'why me?', href: `${asset('/')}#about` },
+  { label: 'services', href: `${asset('/')}#services` },
+  { label: 'portfolio', href: asset('/portfolio/') },
+  { label: 'reviews', href: `${asset('/')}#reviews` },
 ];
 const social = [
   { label: 'RabbitTask', href: 'https://www.rabbittask.com', icon: rabbit },

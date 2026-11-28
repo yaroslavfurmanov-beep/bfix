@@ -2,6 +2,8 @@
 import Bricks from './Bricks.astro';
 import { compareLeft, compareRight } from '../data/bricks';
 import { compareSlides } from '../data/content';
+import flag from '../icons/flag.svg?raw';
+import fire from '../icons/fire.svg?raw';
 const total = String(compareSlides.length).padStart(2, '0');
 ---
 <section class="compare screen" id="difference">
@@ -9,8 +11,22 @@ const total = String(compareSlides.length).padStart(2, '0');
     <Bricks bricks={compareLeft} origin={[0, 1736]} />
     <Bricks bricks={compareRight} origin={[0, 1736]} />
 
-    <h2 class="t-h3 compare__title" data-reveal>See the difference</h2>
-    <p class="t-body compare__sub" data-reveal>Real jobs from around Florida.<br />Drag the slider to see each one before and after.</p>
+    <div class="compare__head" data-reveal>
+      <span class="ctile" aria-hidden="true">
+        <svg class="ctile__shape" viewBox="0 0 58 58"><polygon points="0,10.37 10.34,0 58,0 58,46.83 47.66,58 0,58" /></svg>
+        <span class="ctile__icon ctile__icon--flag" set:html={flag} />
+      </span>
+      <span class="compare__line" aria-hidden="true"></span>
+      <div class="compare__text">
+        <h2 class="t-h3 compare__title">See the difference</h2>
+        <p class="t-body compare__sub">Real jobs from around Florida.<br />Drag the slider to see each one before and after.</p>
+      </div>
+      <span class="compare__line" aria-hidden="true"></span>
+      <span class="ctile" aria-hidden="true">
+        <svg class="ctile__shape" viewBox="0 0 58 58"><polygon points="0,10.37 10.34,0 58,0 58,46.83 47.66,58 0,58" /></svg>
+        <span class="ctile__icon ctile__icon--fire" set:html={fire} />
+      </span>
+    </div>
 
     <div class="ba" data-ba data-reveal style="--pos:50%">
       {compareSlides.map((s, i) => (
@@ -52,9 +68,34 @@ const total = String(compareSlides.length).padStart(2, '0');
 </section>
 
 <style>
+  /* orange band (Figma d_mainpage, "See the difference") */
+  .compare {
+    min-height: 0;
+    padding: 56px 0;
+    background: var(--brand-orange);
+    color: var(--n-100);
+  }
+  .compare :global(.bricks rect) { stroke: #E56539; }
   .compare__inner { display: flex; flex-direction: column; align-items: center; }
-  .compare__title { text-align: center; }
-  .compare__sub { width: 312px; margin-top: 8px; text-align: center; }
+  .compare__head { display: flex; align-items: center; }
+  .compare__text { width: 312px; text-align: center; }
+  .compare__title { text-align: center; color: var(--n-100); }
+  .compare__sub { margin-top: 8px; text-align: center; color: var(--n-100); }
+  .compare__line { width: 48px; height: 2px; background: #EA7046; }
+  .ctile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 58px;
+    height: 58px;
+    color: var(--brand-orange);
+    filter: drop-shadow(0 1.65px 11px rgba(222, 82, 34, .3));
+  }
+  .ctile__shape { position: absolute; inset: 0; fill: var(--n-100); }
+  .ctile__icon { position: relative; display: grid; }
+  .ctile__icon--flag :global(svg) { width: 24px; height: 23px; }
+  .ctile__icon--fire :global(svg) { width: 27px; height: 26px; }
 
   .ba {
     position: relative;
@@ -87,8 +128,8 @@ const total = String(compareSlides.length).padStart(2, '0');
     top: 0;
     bottom: 0;
     left: var(--pos);
-    width: 4px;
-    margin-left: -2px;
+    width: 2px;
+    margin-left: -1px;
     z-index: 3;
     background: var(--white);
     outline: none;
@@ -101,14 +142,14 @@ const total = String(compareSlides.length).padStart(2, '0');
     place-items: center;
     width: 44px;
     height: 44px;
-    color: var(--white);
-    background: var(--brand-orange);
+    color: var(--brand-orange);
+    background: var(--n-100);
     clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
     transform: translate(-50%, -50%);
     transition: transform .3s var(--ease-out), background .2s;
   }
   .ba:hover .ba__knob,
-  .ba__handle:focus-visible .ba__knob { transform: translate(-50%, -50%) scale(1.1); background: var(--brand-orange-light); }
+  .ba__handle:focus-visible .ba__knob { transform: translate(-50%, -50%) scale(1.1); background: var(--white); }
   .ba.is-dragging .ba__knob { transform: translate(-50%, -50%) scale(.95); }
   .ba__tag {
     position: absolute;
@@ -131,6 +172,7 @@ const total = String(compareSlides.length).padStart(2, '0');
   .pager__count {
     min-width: 50px;
     text-align: center;
+    color: var(--n-100);
     font-variant-numeric: tabular-nums;
   }
   .arrow {
@@ -142,26 +184,30 @@ const total = String(compareSlides.length).padStart(2, '0');
   }
   .arrow svg { overflow: visible; }
   .arrow__icon { fill: none; stroke-width: 2; }
-  .arrow--outline .arrow__shape { fill: transparent; stroke: var(--n-300); stroke-width: 2; transition: fill .2s, stroke .2s; }
-  .arrow--outline .arrow__icon { stroke: var(--n-300); transition: stroke .2s; }
-  .arrow--outline:hover .arrow__shape { stroke: var(--n-800); }
-  .arrow--outline:hover .arrow__icon { stroke: var(--n-800); }
-  /* becomes active (orange) once the user has moved past the first project */
-  .arrow--outline.is-active .arrow__shape { fill: var(--brand-orange); stroke: var(--brand-orange); }
-  .arrow--outline.is-active .arrow__icon { stroke: var(--white); }
-  .arrow--outline.is-active:hover .arrow__shape { fill: var(--brand-orange-light); stroke: var(--brand-orange-light); }
-  .arrow--outline.is-active:hover { filter: drop-shadow(0 4px 12px rgba(222, 82, 34, .45)); }
-  .arrow--outline { transition: transform .3s var(--ease-out), filter .3s; }
-  .arrow--solid { filter: drop-shadow(0 4px 12px rgba(222, 82, 34, 0)); transition: transform .3s var(--ease-out), filter .3s; }
-  .arrow--solid:hover { filter: drop-shadow(0 4px 12px rgba(222, 82, 34, .45)); }
-  .arrow--solid .arrow__shape { fill: var(--brand-orange); transition: fill .2s; }
-  .arrow--solid .arrow__icon { stroke: var(--white); }
-  .arrow--solid:hover .arrow__shape { fill: var(--brand-orange-light); }
+  /* light arrows on the orange band */
+  .arrow--outline .arrow__shape { fill: transparent; stroke: var(--n-100); stroke-width: 2; transition: fill .2s, stroke .2s; }
+  .arrow--outline .arrow__icon { stroke: var(--n-100); transition: stroke .2s; }
+  .arrow--outline:hover .arrow__shape { stroke: var(--white); fill: rgba(255, 255, 255, .12); }
+  .arrow--outline:hover .arrow__icon { stroke: var(--white); }
+  /* becomes solid once the user has moved past the first project */
+  .arrow--outline.is-active .arrow__shape { fill: var(--n-100); stroke: var(--n-100); }
+  .arrow--outline.is-active .arrow__icon { stroke: var(--brand-orange); }
+  .arrow--outline.is-active:hover .arrow__shape { fill: var(--white); stroke: var(--white); }
+  .arrow--outline, .arrow--solid { filter: drop-shadow(0 4px 12px rgba(14, 14, 14, 0)); transition: transform .3s var(--ease-out), filter .3s; }
+  .arrow--outline.is-active:hover, .arrow--solid:hover { filter: drop-shadow(0 4px 12px rgba(14, 14, 14, .25)); }
+  .arrow--solid .arrow__shape { fill: var(--n-100); transition: fill .2s; }
+  .arrow--solid .arrow__icon { stroke: var(--brand-orange); }
+  .arrow--solid:hover .arrow__shape { fill: var(--white); }
   .arrow:hover { transform: translateY(-2px); }
-  .arrow:focus-visible { outline: 2px solid var(--n-800); outline-offset: 4px; }
+  .arrow:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
   /* ---------- phones ---------- */
   @media (max-width: 767px) {
-    .compare__sub { width: auto; max-width: 320px; }
+    .compare { padding: 56px 0; }
+    .compare__text { width: auto; flex: 1; max-width: 312px; }
+    .compare__line { width: 12px; }
+    .ctile { width: 44px; height: 44px; }
+    .ctile__icon--flag :global(svg) { width: 18px; height: 17px; }
+    .ctile__icon--fire :global(svg) { width: 20px; height: 19px; }
     .ba {
       width: calc(100% + 2 * var(--gutter));
       height: auto;

@@ -9,12 +9,12 @@ export const compareSlides = Array.from({ length: 6 }, (_, i) => ({
 }));
 
 export const services = [
-  { title: 'Paint', text: 'Walls, ceilings, trim and doors. Floors covered, clean lines, site cleaned after' },
-  { title: 'Repairs', text: 'Drywall holes and dents, sticking doors, loose hardware, trim and the other small fixes on your list' },
-  { title: 'Caulking', text: 'The old bead comes out completely before the new one goes on' },
-  { title: 'Turnover', text: 'Getting a home ready to sell or rent:\nthe whole small-fix list, one person, one plan' },
-  { title: 'Exterior', text: 'Fence and deck boards replaced, decks repainted, pressure washing for decks, patios and pool areas' },
-  { title: 'Demolition', text: 'Carpet, floor tile, baseboards and old shelving taken out, so the room is ready for what comes next.' },
+  { title: 'Paint', icon: { side: 'r', dx: -19, dy: -3, w: 77, h: 85 }, text: 'Walls, ceilings, trim and doors. Floors covered, clean lines, site cleaned after' },
+  { title: 'Repairs', icon: { side: 'l', dx: -69, dy: 2, w: 80, h: 74 }, text: 'Drywall holes and dents, sticking doors, loose hardware, trim and the other small fixes on your list' },
+  { title: 'Caulking', icon: { side: 'r', dx: -37, dy: 9, w: 99, h: 72 }, text: 'The old bead comes out completely before the new one goes on' },
+  { title: 'Turnover', icon: { side: 'l', dx: -49, dy: -2, w: 86, h: 75 }, text: 'Getting a home ready to sell or rent:\nthe whole small-fix list, one person, one plan' },
+  { title: 'Exterior', icon: { side: 'r', dx: -20, dy: 0, w: 89, h: 73 }, text: 'Fence and deck boards replaced, decks repainted, pressure washing for decks, patios and pool areas' },
+  { title: 'Demolition', icon: { side: 'r', dx: -56, dy: 0, w: 93, h: 76 }, text: 'Carpet, floor tile, baseboards and old shelving taken out, so the room is ready for what comes next.' },
 ].map((s) =>
   s.title === 'Turnover'
     ? { ...s, before: asset('/img/turnover-before.webp'), after: asset('/img/turnover-after.webp') }

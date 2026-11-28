@@ -2,13 +2,24 @@
 import { asset } from '../lib/asset';
 import BrushCard from './BrushCard.astro';
 import Bricks from './Bricks.astro';
-import { servicesMid, servicesRight } from '../data/bricks';
+import { servicesMid, servicesRight, servicesWallA, servicesWallB } from '../data/bricks';
 import { services } from '../data/content';
+import flag from '../icons/flag.svg?raw';
+import fire from '../icons/fire.svg?raw';
+import paint from '../icons/svc/paint.svg?raw';
+import repairs from '../icons/svc/repairs.svg?raw';
+import caulking from '../icons/svc/caulking.svg?raw';
+import turnover from '../icons/svc/turnover.svg?raw';
+import exterior from '../icons/svc/exterior.svg?raw';
+import demolition from '../icons/svc/demolition.svg?raw';
+const icons: Record<string, string> = { paint, repairs, caulking, turnover, exterior, demolition };
 ---
 <section class="services" id="services">
   <div class="wrap services__grid">
-    <Bricks bricks={servicesMid} origin={[0, 2422]} />
-    <Bricks bricks={servicesRight} origin={[0, 2422]} />
+    <Bricks bricks={servicesMid} origin={[0, 111]} />
+    <Bricks bricks={servicesRight} origin={[0, 111]} />
+    <Bricks bricks={servicesWallA} origin={[0, 111]} class="bricks--wall" />
+    <Bricks bricks={servicesWallB} origin={[0, 111]} class="bricks--wall" />
 
     <!-- left: sticky on desktop -->
     <div class="services__aside">
@@ -26,16 +37,24 @@ import { services } from '../data/content';
     <ol class="services__list">
       {services.map((s) => (
         <li class="service" data-service>
-          <h3 class="service__title" data-service-title>{s.title}</h3>
+          <h3 class="service__title" data-service-title>
+            <span
+              class="service__icon"
+              aria-hidden="true"
+              style={`${s.icon.side === 'r' ? 'left' : 'right'}:calc(100% + ${s.icon.side === 'r' ? s.icon.dx : -s.icon.dx - s.icon.w}px);top:${s.icon.dy}px;width:${s.icon.w}px;height:${s.icon.h}px`}
+              set:html={icons[s.title.toLowerCase()]}
+            />
+            {s.title}
+          </h3>
           <p class="service__text t-body" data-service-text set:html={s.text.replace('\n', '<br />')} />
           <div class="service__pair">
             <figure class="service__fig" data-service-img>
               <img class="cut" src={s.before} alt={`${s.title} — before`} width="187" height="276" loading="lazy" />
-              <figcaption class="t-label">Before</figcaption>
+              <figcaption class="t-label"><span set:html={flag} />Before</figcaption>
             </figure>
             <figure class="service__fig" data-service-img>
               <img class="cut" src={s.after} alt={`${s.title} — after`} width="187" height="276" loading="lazy" />
-              <figcaption class="t-label">After</figcaption>
+              <figcaption class="t-label"><span set:html={fire} />After</figcaption>
             </figure>
           </div>
         </li>
@@ -111,6 +130,16 @@ import { services } from '../data/content';
     text-transform: uppercase;
     color: var(--n-800);
   }
+  .service__title { position: relative; }
+  /* grey service pictogram tucked behind the title (Figma block_services) */
+  .service__icon {
+    position: absolute;
+    z-index: -1;
+    display: block;
+    color: var(--n-200);
+    pointer-events: none;
+  }
+  .service__icon :global(svg) { display: block; width: 100%; height: 100%; }
   .service__text { max-width: 390px; margin-top: -3px; }
   .service__pair { display: flex; gap: 16px; }
   .service__fig {
@@ -120,7 +149,14 @@ import { services } from '../data/content';
     margin: 0;
     text-align: center;
   }
-  .service__fig figcaption { color: var(--n-800); }
+  .service__fig figcaption {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--n-800);
+  }
+  .service__fig figcaption :global(svg) { display: block; width: 16px; height: 16px; }
   .service__fig img {
     --cx: 27.6px;
     --cy: 27.6px;

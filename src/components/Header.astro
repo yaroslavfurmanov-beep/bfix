@@ -5,18 +5,21 @@ import phone from '../icons/phone.svg?raw';
 
 const nav = [
   { label: 'Services', href: '#services' },
+  { label: 'Portfolio', href: '#works' },
   { label: 'Reviews', href: '#reviews' },
   { label: 'About me', href: '#about' },
-  { label: 'Blog', href: '#blog' },
 ];
 const promo = Array.from({ length: 14 });
 ---
 <header class="header">
   <div class="wrap header__row">
-    <a class="header__logo" href="#top" aria-label="BFIX — home" set:html={logo} />
     <nav class="header__nav" aria-label="Main">
       {nav.map((n) => <a class="t-label link" href={n.href}>{n.label}</a>)}
     </nav>
+    <a class="header__logo" href="#top" aria-label="BFIX — home">
+      <svg class="header__tab" viewBox="0 0 119 76" preserveAspectRatio="none" aria-hidden="true"><path d="M13.34 0L0 13.37V76H104.5L118.84 61.83V0H13.34Z" /></svg>
+      <span class="header__mark" set:html={logo} />
+    </a>
     <a class="header__contact header__contact--mail t-label" href="mailto:bogdan_furman@gmail.com">
       <span set:html={paperplane} />
       <span class="header__email link">bogdan_furman@gmail.com</span>
@@ -73,13 +76,24 @@ const promo = Array.from({ length: 14 });
     align-items: center;
     height: 100%;
   }
-  .header__logo { width: 53px; height: 32px; transition: opacity .2s; }
-  .header__logo:hover { opacity: .8; }
-  .header__logo :global(svg) { width: 53px; height: 33px; }
+  /* logo on an orange chamfered tab, centred, full header height (Figma: 119×76, scaled to the 56px header) */
+  .header__logo {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: var(--header-h);
+    transform: translateX(-50%);
+  }
+  .header__tab { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--brand-orange); transition: fill .2s; }
+  .header__logo:hover .header__tab { fill: var(--brand-orange-light); }
+  .header__mark { position: relative; display: grid; }
+  .header__mark :global(svg) { width: 48px; height: 30px; }
   .header__nav {
     display: flex;
     gap: 48px;
-    margin-left: 150px;
   }
   .header__contact {
     display: inline-flex;
@@ -88,7 +102,7 @@ const promo = Array.from({ length: 14 });
     text-transform: none;
   }
   .header__contact :global(svg) { width: 16px; height: 16px; }
-  .header__contact--mail { position: absolute; left: 817px; }
+  .header__contact--mail { position: absolute; left: 852px; }
   .header__contact--tel { position: absolute; left: 1152px; }
   .header__email { text-transform: none; }
 
@@ -131,6 +145,8 @@ const promo = Array.from({ length: 14 });
   @media (max-width: 767px) {
     .header__nav, .header__contact { display: none; }
     .header__row { gap: 8px; }
+    .header__logo { left: var(--gutter); width: 76px; transform: none; }
+    .header__mark :global(svg) { width: 44px; height: 27px; }
     .header__m-call {
       display: grid;
       place-items: center;

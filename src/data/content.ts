@@ -21,12 +21,11 @@ export const services = [
     : { ...s, before: asset('/img/service.webp'), after: asset('/img/service.webp') },
 );
 
-export const projects = [asset('/img/project-1.webp'), asset('/img/project-2.webp'), asset('/img/project-3.webp')].map((image) => ({
-  tags: 'demolition / fast charge',
-  title: 'Cottage in the Lisnyky district',
-  image,
-  href: '#works',
-}));
+export const projects = [
+  { tags: 'house flip / outdoor', title: 'House Flip & Pool Deck in Jupiter', image: asset('/img/project-jupiter.webp'), href: '#works' },
+  { tags: 'repairs / pre-sale prep', title: 'Pre-Sale Refresh in West Palm', image: asset('/img/project-westpalm.webp'), href: '#works' },
+  { tags: 'rental turnover', title: 'Rental Turnover, Tenant-Ready', image: asset('/img/project-rental.webp'), href: '#works' },
+];
 
 const dianeText =
   'Furman Bogdan did an excellent job.\nHe worked diligently for almost 6 hours straight.\nEverything he put together was done with expertise and care.\n\nHe put together a full outdoor sitting set, 4 metal chairs and 2 nightstands that were a nightmare . We will use him again!';

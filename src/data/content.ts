@@ -2,10 +2,17 @@ import { asset } from '../lib/asset';
 
 // Page content taken from the Figma layout (d_mainpage / block_services).
 
-export const compareSlides = Array.from({ length: 6 }, (_, i) => ({
-  title: `Project ${i + 1}`,
-  before: asset('/img/slider-before.webp'),
-  after: asset('/img/slider-after.webp'),
+export const compareSlides = [
+  { key: 'kitchen', title: 'Kitchen cabinets repainted' },
+  { key: 'yarddeck', title: 'New backyard deck with railing' },
+  { key: 'wash', title: 'Driveway pressure washing' },
+  { key: 'balcony', title: 'Balcony deck restored and stained' },
+  { key: 'tub', title: 'Bathtub refinished' },
+  { key: 'drywall', title: 'Drywall damage patched and painted' },
+].map((s) => ({
+  title: s.title,
+  before: asset(`/img/ba/${s.key}-before.webp`),
+  after: asset(`/img/ba/${s.key}-after.webp`),
 }));
 
 export const services = [

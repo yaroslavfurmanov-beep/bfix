@@ -22,7 +22,6 @@ const { color = 'orange', class: cls = '' } = Astro.props;
   }
   .bcard__bg :global(svg) { position: absolute; }
   /* exported SVGs carry their own offsets (brush overflow / baked shadow) */
-  .bcard--orange .bcard__bg { filter: drop-shadow(0 4px 12px rgba(222, 82, 34, .45)); }
   .bcard--orange .bcard__bg :global(svg) { left: -37px; top: -40px; width: 666px; height: 672px; }
   .bcard--green .bcard__bg :global(svg) { left: -52.7px; top: -48.7px; width: 698px; height: 669px; }
 

@@ -15,11 +15,11 @@ export const services = [
   { title: 'Turnover', icon: { side: 'l', dx: -49, dy: -2, w: 86, h: 75 }, text: 'Getting a home ready to sell or rent:\nthe whole small-fix list, one person, one plan' },
   { title: 'Exterior', icon: { side: 'r', dx: -20, dy: 0, w: 89, h: 73 }, text: 'Fence and deck boards replaced, decks repainted, pressure washing for decks, patios and pool areas' },
   { title: 'Demolition', icon: { side: 'r', dx: -56, dy: 0, w: 93, h: 76 }, text: 'Carpet, floor tile, baseboards and old shelving taken out, so the room is ready for what comes next.' },
-].map((s) =>
-  s.title === 'Turnover'
-    ? { ...s, before: asset('/img/turnover-before.webp'), after: asset('/img/turnover-after.webp') }
-    : { ...s, before: asset('/img/service.webp'), after: asset('/img/service.webp') },
-);
+].map((s) => ({
+  ...s,
+  before: asset(`/img/svc-${s.title.toLowerCase()}-before.webp`),
+  after: asset(`/img/svc-${s.title.toLowerCase()}-after.webp`),
+}));
 
 export const projects = [
   { tags: 'house flip / outdoor', title: 'House Flip & Pool Deck in Jupiter', image: asset('/img/project-jupiter.webp'), href: '#works' },

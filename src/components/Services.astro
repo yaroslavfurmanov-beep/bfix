@@ -64,7 +64,7 @@ const icons: Record<string, string> = { paint, repairs, caulking, turnover, exte
 </section>
 
 <style>
-  .services { padding: 96px 0 140px; }
+  .services { padding: var(--block-pad) 0; overflow-x: clip; }
   .services__grid {
     display: grid;
     grid-template-columns: 592px 390px;
@@ -123,7 +123,7 @@ const icons: Record<string, string> = { paint, repairs, caulking, turnover, exte
     text-align: center;
   }
   .service__title {
-    font-size: 90px;
+    font-size: 82px;
     line-height: .9;
     letter-spacing: -6px;
     font-weight: 600;
@@ -169,7 +169,7 @@ const icons: Record<string, string> = { paint, repairs, caulking, turnover, exte
 
   /* ---------- phones: card on top (not sticky), services in one column ---------- */
   @media (max-width: 767px) {
-    .services { padding: 64px 0 72px; }
+    .services { padding: var(--block-pad) 0; overflow-x: clip; }
     .services__grid { display: block; padding-left: var(--gutter); }
     .services__aside { position: static; transform: none; max-width: 520px; margin: 0 auto; }
     .services__heading { left: 9.3%; top: 9.5%; font-size: 15.2cqi; letter-spacing: -0.065em; }

@@ -46,7 +46,7 @@ import { reviews } from '../data/content';
 </section>
 
 <style>
-  .reviews { padding: 96px 0 140px; }
+  .reviews { padding: var(--block-pad) 0; }
   .reviews__grid {
     display: grid;
     grid-template-columns: 592px 390px;
@@ -103,7 +103,7 @@ import { reviews } from '../data/content';
 
   /* ---------- phones: rating card on top (not sticky), reviews in one column ---------- */
   @media (max-width: 767px) {
-    .reviews { padding: 64px 0 72px; }
+    .reviews { padding: var(--block-pad) 0; }
     .reviews__grid { display: block; padding-left: var(--gutter); }
     .reviews__aside { position: static; transform: none; max-width: 520px; margin: 0 auto 88px; }
     .rating { left: 9.5cqi; top: 9.5cqi; }

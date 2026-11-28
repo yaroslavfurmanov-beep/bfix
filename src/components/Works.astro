@@ -4,6 +4,7 @@ import Button from './Button.astro';
 import Bricks from './Bricks.astro';
 import { worksLeft, worksRight } from '../data/bricks';
 import comment from '../icons/comment.svg?raw';
+import eye from '../icons/eye.svg?raw';
 import { projects } from '../data/content';
 ---
 <section class="works screen" id="works">
@@ -19,7 +20,7 @@ import { projects } from '../data/content';
         <p class="t-label tag">full renovation / remodel</p>
         <h3 class="featured__name t-h2 w6">Full Home<br />Remodel<br />in Boca Raton</h3>
         <p class="featured__text t-body">A complete interior transformation: selective demolition, new drywall and ceilings, large-format tile floors, fresh paint and finish work throughout — taking the house from a bare shell to move-in ready.</p>
-        <a class="t-label link-underline more" href="#works">about project</a>
+        <Button href="#works" variant="orange" class="more"><Fragment set:html={eye} />About project</Button>
       </div>
     </article>
   </div>
@@ -36,7 +37,7 @@ import { projects } from '../data/content';
           </a>
           <p class="t-label tag pcard__tag">{p.tags}</p>
           <h3 class="t-h3 pcard__title">{p.title}</h3>
-          <a class="t-label link-underline more" href={p.href}>about project</a>
+          <Button href={p.href} variant="orange" class="more"><Fragment set:html={eye} />About project</Button>
         </li>
       ))}
     </ul>
@@ -49,10 +50,11 @@ import { projects } from '../data/content';
 
 <style>
   .works__title { text-align: center; }
+  /* the featured project and the project cards read as one block */
+  .works { padding-bottom: 0; }
 
   .tag { color: var(--n-600); }
-  .more { display: inline-block; margin-top: 8px; transition: color .2s; }
-  .more:hover { color: var(--brand-orange); }
+  .works :global(.more), .works-more :global(.more) { margin-top: 16px; }
 
   .featured {
     display: grid;
@@ -74,7 +76,7 @@ import { projects } from '../data/content';
   .featured__body { padding-top: 42px; }
   .featured__name { margin-top: 8px; width: 445px; }
   .featured__text { margin-top: 16px; }
-  .featured__body .more { margin-top: 16px; }
+  .featured__body :global(.more) { margin-top: 24px; }
 
   .works__grid {
     display: grid;

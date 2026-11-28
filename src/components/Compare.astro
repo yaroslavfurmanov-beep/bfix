@@ -71,7 +71,7 @@ const total = String(compareSlides.length).padStart(2, '0');
   /* orange band (Figma d_mainpage, "See the difference") */
   .compare {
     min-height: 0;
-    padding: 56px 0;
+    padding: var(--block-pad) 0;
     background: var(--brand-orange);
     color: var(--n-100);
   }
@@ -202,7 +202,6 @@ const total = String(compareSlides.length).padStart(2, '0');
   .arrow:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
   /* ---------- phones ---------- */
   @media (max-width: 767px) {
-    .compare { padding: 56px 0; }
     .compare__text { width: auto; flex: 1; max-width: 312px; }
     .compare__line { width: 12px; }
     .ctile { width: 44px; height: 44px; }

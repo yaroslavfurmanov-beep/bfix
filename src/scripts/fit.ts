@@ -3,7 +3,7 @@
  * Content inside [data-fit] keeps its design size and is scaled down with CSS zoom
  * only when the window is too short for it. The sticky accent cards get the same treatment.
  */
-const SCREEN_PADDING = 96; // .screen has 48px top + bottom
+const SCREEN_PADDING = 128; // .screen has --block-pad (64px) top + bottom
 const CARD = 592;
 
 export function fitScreens() {

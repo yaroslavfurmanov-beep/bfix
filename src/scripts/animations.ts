@@ -159,6 +159,7 @@ if (reduce) {
     const words = splitWords(title);
     const t = gsap.timeline();
     t.from(words, { yPercent: 110, duration: 0.9, ease: 'power4.out' })
+      .from(title.querySelector('.service__icon'), { yPercent: 40, scale: 0.85, opacity: 0, duration: 0.9, ease: 'power4.out' }, 0)
       .from(s.querySelector('[data-service-text]'), { y: 20, opacity: 0, duration: 0.7, ease: 'power3.out' }, '-=0.6')
       .from(s.querySelectorAll('[data-service-img]'), { y: 50, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, '-=0.5');
     gated(s, t);

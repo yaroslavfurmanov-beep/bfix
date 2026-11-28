@@ -72,6 +72,7 @@ interface PortfolioItem {
   image: string;
   before?: string;
   wide?: boolean;
+  href?: string;
 }
 
 export const portfolio: PortfolioItem[] = [
@@ -82,6 +83,7 @@ export const portfolio: PortfolioItem[] = [
     types: ['demolition', 'repairs', 'paint'],
     image: asset('/img/project-featured.webp'),
     wide: true,
+    href: asset('/projects/boca-raton/'),
   },
   { title: 'House flip & pool deck', place: 'Jupiter', text: 'Interior tear-out, new travertine pool deck and a clean fence line for a full flip.', types: ['demolition', 'exterior'], image: asset('/img/project-jupiter.webp') },
   { title: 'Kitchen cabinets repainted', text: 'Oak cabinets sanded, primed and painted charcoal — a new kitchen without a new kitchen budget.', types: ['paint', 'turnover'], image: asset('/img/ba/kitchen-after.webp'), before: asset('/img/ba/kitchen-before.webp') },

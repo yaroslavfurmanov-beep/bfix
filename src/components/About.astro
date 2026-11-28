@@ -44,7 +44,7 @@ const bricksA: [number, number][] = [[-120, 40], [62, 40], [-29, 105], [-120, 17
 const bricksB: [number, number][] = [[1190, -30], [1372, -30], [1281, 35], [1190, 100]];
 ---
 <section class="about screen" id="about-me">
-  <div class="wrap about__inner" data-fit>
+  <div class="wrap about__inner">
     <Bricks bricks={bricksA} origin={[0, 0]} />
     <Bricks bricks={bricksB} origin={[0, 0]} />
 
@@ -58,7 +58,6 @@ const bricksB: [number, number][] = [[1190, -30], [1372, -30], [1281, 35], [1190
       </figure>
 
       <div class="about__body">
-        <p class="t-label about__eyebrow" data-reveal>About me</p>
         <h2 class="t-h1 about__title" data-reveal>Hi, I’m<br /><b class="w7">Bogdan</b></h2>
         <div class="about__story t-body" data-reveal>
           <p>I came to the U.S. from Ukraine with a toolbox and a habit of finishing what I start. Neighbors began calling me for the small things: a sticking door, a cracked caulk line, a loose fence board. Three years and 110+ jobs later, that’s still what Bfix is — me, doing the work myself.</p>
@@ -135,8 +134,7 @@ const bricksB: [number, number][] = [[1190, -30], [1372, -30], [1281, 35], [1190
   .portrait__tag .t-label { font-size: 12px; opacity: .9; }
 
   .about__body { padding-top: 8px; }
-  .about__eyebrow { color: var(--brand-orange); }
-  .about__title { margin-top: 12px; line-height: 1; color: var(--n-800); }
+  .about__title { margin-top: 0; line-height: 1; color: var(--n-800); }
   .about__title b { display: inline-block; margin-top: .08em; }
   .about__story { display: grid; gap: 12px; max-width: 600px; margin-top: 24px; font-size: 15px; color: var(--n-800); }
 
@@ -157,7 +155,7 @@ const bricksB: [number, number][] = [[1190, -30], [1372, -30], [1281, 35], [1190
   .about__note { font-size: 14px; text-transform: uppercase; color: var(--n-800); }
 
   .top { margin-top: 48px; }
-  .top__label { color: var(--n-600); }
+  .top__label { color: var(--n-600); text-align: center; }
   .top__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -182,7 +180,6 @@ const bricksB: [number, number][] = [[1190, -30], [1372, -30], [1281, 35], [1190
   @media (max-width: 767px) {
     .about__grid { display: flex; flex-direction: column; align-items: stretch; }
     .about__body { display: contents; }
-    .about__eyebrow { order: 1; }
     .about__title { order: 2; }
     .portrait { order: 3; margin-top: 24px; }
     .about__story { order: 4; }

@@ -31,14 +31,14 @@ const total = String(compareSlides.length).padStart(2, '0');
     <div class="ba" data-ba data-reveal style="--pos:50%">
       {compareSlides.map((s, i) => (
         <div class={`ba__slide${i === 0 ? ' is-active' : ''}`} data-ba-slide aria-hidden={i === 0 ? 'false' : 'true'}>
-          <img class="ba__img" src={s.before} alt={`${s.title} — before`} width="794" height="393" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
+          <img class="ba__img" src={s.after} alt={`${s.title} — after`} width="794" height="393" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
           <div class="ba__after">
-            <img class="ba__img" src={s.after} alt={`${s.title} — after`} width="794" height="393" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
+            <img class="ba__img" src={s.before} alt={`${s.title} — before`} width="794" height="393" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
           </div>
         </div>
       ))}
-      <span class="ba__tag ba__tag--l t-label">After</span>
-      <span class="ba__tag ba__tag--r t-label">Before</span>
+      <span class="ba__tag ba__tag--l t-label">Before</span>
+      <span class="ba__tag ba__tag--r t-label">After</span>
       <div
         class="ba__handle"
         role="slider"

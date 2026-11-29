@@ -4,6 +4,7 @@ import logo from '../icons/logo2.svg?raw';
 import rabbit from '../icons/rabbittask.svg?raw';
 import facebook from '../icons/facebook.svg?raw';
 import instagram from '../icons/instagram-fill.svg?raw';
+import tiktok from '../icons/tiktok.svg?raw';
 
 const pages = [
   { label: 'why me?', href: `${asset('/')}#about` },
@@ -15,6 +16,7 @@ const social = [
   { label: 'RabbitTask', href: 'https://www.rabbittask.com', icon: rabbit },
   { label: 'Facebook', href: 'https://www.facebook.com', icon: facebook },
   { label: 'Instagram', href: 'https://www.instagram.com', icon: instagram },
+  { label: 'TikTok', href: 'https://www.tiktok.com', icon: tiktok },
 ];
 ---
 <footer class="footer">
@@ -45,7 +47,7 @@ const social = [
 
 <style>
   .footer {
-    background: var(--n-800);
+    background: #242424;
     color: var(--white);
     overflow: hidden;
   }
@@ -94,7 +96,7 @@ const social = [
     transition: transform .3s var(--ease-out), filter .3s;
   }
   .social__shape { position: absolute; inset: 0; fill: var(--brand-orange); transition: fill .2s; }
-  .social__icon { position: relative; display: grid; }
+  .social__icon { position: relative; display: grid; color: var(--white); }
   .social__icon :global(svg) { width: 25px; height: auto; max-height: 25px; }
   .social:hover { transform: translateY(-3px); filter: drop-shadow(0 4px 12px rgba(222, 82, 34, .45)); }
   .social:hover .social__shape { fill: var(--brand-orange-light); }

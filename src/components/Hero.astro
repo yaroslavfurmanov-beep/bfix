@@ -114,6 +114,8 @@ import phone from '../icons/phone.svg?raw';
   .hero__spacer { flex: 1 1 0; min-height: 24px; }
   /* takes a share of the free space below the block (max 180px), which lifts the block by up to 90px */
   .hero__lift { flex: 1 1 0; max-height: 180px; }
+  /* desktop: text + buttons sit 30px lower than the computed centre */
+  @media (min-width: 768px) { .hero__group, .hero__actions { position: relative; top: 30px; } }
   .hero__title { width: 920px; color: var(--white); }
   .hero__sub { color: var(--white); }
   .hero__stats { margin-top: 8px; color: var(--white); }

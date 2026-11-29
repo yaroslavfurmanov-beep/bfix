@@ -16,7 +16,7 @@ import wa from '../icons/whatsapp.svg?raw';
 <style>
   .wa {
     position: fixed;
-    left: 24px;
+    right: 24px;
     bottom: 24px;
     z-index: 60;
     display: grid;
@@ -52,21 +52,21 @@ import wa from '../icons/whatsapp.svg?raw';
 
   .wa__tip {
     position: absolute;
-    left: calc(100% + 12px);
+    right: calc(100% + 12px);
     top: 50%;
     padding: 8px 12px;
     white-space: nowrap;
     color: var(--white);
     background: var(--n-900);
     opacity: 0;
-    transform: translate(-6px, -50%);
+    transform: translate(6px, -50%);
     pointer-events: none;
     transition: opacity .2s, transform .3s var(--ease-out);
   }
   .wa:hover .wa__tip { opacity: 1; transform: translate(0, -50%); }
 
   @media (max-width: 767px) {
-    .wa { left: 16px; bottom: 16px; width: 56px; height: 56px; }
+    .wa { right: 16px; bottom: 16px; width: 56px; height: 56px; }
     .wa__icon { width: 28px; height: 28px; }
     .wa__tip { display: none; }
   }

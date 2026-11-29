@@ -37,7 +37,7 @@ import { projects } from '../data/content';
           </a>
           <p class="t-label tag pcard__tag">{p.tags}</p>
           <h3 class="t-h3 pcard__title">{p.title}</h3>
-          <Button href={p.href} variant="orange" class="more"><Fragment set:html={eye} />About project</Button>
+          <a class="t-label link-underline pcard__more" href={p.href}>about project</a>
         </li>
       ))}
     </ul>
@@ -60,6 +60,7 @@ import { projects } from '../data/content';
     display: grid;
     grid-template-columns: 702px 344px;
     column-gap: 60px;
+    align-items: center; /* text block centred against the photo */
     margin-top: 40px;
   }
   .featured__media, .pcard__media { display: block; overflow: hidden; }
@@ -73,10 +74,12 @@ import { projects } from '../data/content';
   }
   .featured__media:hover img, .pcard__media:hover img { transform: scale(1.04); }
   .featured__media, .pcard__media { clip-path: polygon(0 26px, 25.5px 0, 100% 0, 100% calc(100% - 27.5px), calc(100% - 33px) 100%, 0 100%); }
-  .featured__body { padding-top: 42px; }
+  .featured__body { padding-top: 0; }
   .featured__name { margin-top: 8px; width: 445px; }
   .featured__text { margin-top: 16px; }
   .featured__body :global(.more) { margin-top: 24px; }
+  .pcard__more { display: inline-block; margin-top: 8px; transition: color .2s; }
+  .pcard__more:hover { color: var(--brand-orange); }
 
   .works__grid {
     display: grid;

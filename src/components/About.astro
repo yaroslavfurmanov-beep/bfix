@@ -1,29 +1,15 @@
 ---
 import { asset } from '../lib/asset';
-import Button from './Button.astro';
 import Bricks from './Bricks.astro';
 import IconTile from './IconTile.astro';
 import person from '../icons/feat1.svg?raw';
-import comment from '../icons/comment.svg?raw';
-import phone from '../icons/phone.svg?raw';
 import check from '../icons/check.svg?raw';
-import paperplane from '../icons/paperplane.svg?raw';
 
 const perks = [
   {
     icon: person,
     title: 'The one who quotes is the one who shows up',
     text: 'No call center, no subcontractors, no stranger at your door. You talk to me, and I do the work.',
-  },
-  {
-    icon: comment,
-    title: 'A written price before I start',
-    text: 'Send a photo of the job and get a price the same day. What we agree on is what you pay.',
-  },
-  {
-    icon: phone,
-    title: 'A real day and arrival window',
-    text: 'Confirmed in writing, plus a text when I’m on my way. No waiting by the window all day.',
   },
   {
     icon: check,
@@ -76,15 +62,11 @@ const bricksB: [number, number][] = [[1190, -30], [1372, -30], [1281, 35], [1190
           ))}
         </ul>
 
-        <div class="about__cta" data-reveal>
-          <Button href="#contact" variant="orange" width={220}><Fragment set:html={paperplane} />Send me a photo</Button>
-          <p class="about__note"><b>10% off</b> your first job</p>
-        </div>
       </div>
     </div>
 
     <div class="top">
-      <p class="t-label top__label" data-reveal>A few jobs I’m proud of</p>
+      <p class="t-label top__label" data-reveal>A few jobs you should look at</p>
       <ul class="top__grid m-rail" aria-label="Top jobs, swipe for more">
         {top.map((t) => (
           <li class="top__item" data-reveal>

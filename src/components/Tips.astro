@@ -1,7 +1,8 @@
 ---
 import Button from './Button.astro';
 import article from '../icons/article.svg?raw';
-import { articles } from '../data/content';
+import { articles } from '../data/articles';
+import { asset } from '../lib/asset';
 ---
 <section class="tips screen" id="blog">
   <div class="wrap" data-fit>
@@ -9,9 +10,9 @@ import { articles } from '../data/content';
     <ul class="tips__grid m-rail" aria-label="Articles, swipe for more">
       {articles.map((a) => (
         <li data-reveal>
-          <a class="article" href="#blog">
+          <a class="article" href={asset(`/blog/${a.slug}/`)}>
             <span class="article__media">
-              <img src={a.image} alt="" width="390" height="239" loading="lazy" />
+              <img src={a.card} alt="" width="390" height="239" loading="lazy" />
             </span>
             <span class="t-label article__tag">{a.tag}</span>
             <span class="t-h3 article__title">{a.title}</span>
@@ -20,7 +21,7 @@ import { articles } from '../data/content';
       ))}
     </ul>
     <div class="tips__cta" data-reveal>
-      <Button href="#blog" variant="orange"><Fragment set:html={article} />All articles</Button>
+      <Button href={asset('/blog/')} variant="orange"><Fragment set:html={article} />All articles</Button>
     </div>
   </div>
 </section>

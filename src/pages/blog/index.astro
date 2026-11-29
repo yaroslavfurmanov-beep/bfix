@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import Contact from '../../components/Contact.astro';
+import Bricks from '../../components/Bricks.astro';
+import { asset } from '../../lib/asset';
+import { articles, readTime } from '../../data/articles';
+
+const bricksL: [number, number][] = [[-150, 40], [32, 40], [-59, 105], [-150, 170], [32, 170]];
+const bricksR: [number, number][] = [[1190, 0], [1372, 0], [1281, 65], [1099, 65], [1190, 130]];
+---
+<Base title="Tips for Florida homes — BFIX" description="Practical tips from a South Florida handyman: caulking, exterior paint, rental turnovers and the small fixes that keep a home in shape.">
+  <Header />
+  <main>
+    <section class="bl-head" id="top">
+      <div class="wrap bl-head__inner">
+        <Bricks bricks={bricksL} origin={[0, 0]} />
+        <Bricks bricks={bricksR} origin={[0, 0]} />
+        <nav class="crumbs t-label" aria-label="Breadcrumbs">
+          <a class="link" href={asset('/')}>Home</a><span>/</span><span aria-current="page">Tips</span>
+        </nav>
+        <h1 class="t-h1 bl-head__title" data-split><b class="w7">Tips</b><br />for Florida homes</h1>
+        <p class="t-body bl-head__text" data-reveal>What I see on real jobs every week — why things break in a Florida home, how to spot it early and how it gets fixed so it lasts.</p>
+      </div>
+    </section>
+
+    <section class="bl-list">
+      <div class="wrap">
+        <ul class="bl-grid">
+          {articles.map((a) => (
+            <li data-reveal>
+              <a class="post" href={asset(`/blog/${a.slug}/`)}>
+                <span class="post__media"><img src={a.card} alt="" width="390" height="239" loading="lazy" /></span>
+                <span class="t-label post__tag">{a.tag} · {readTime(a)} min read</span>
+                <span class="t-h3 post__title">{a.title}</span>
+                <span class="t-body post__lead">{a.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsApp />
+</Base>
+
+<script>
+  import '../../scripts/animations';
+</script>
+
+<style>
+  .bl-head { padding: 32px 0 40px; overflow-x: clip; }
+  .bl-head__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .crumbs { align-self: flex-start; display: flex; gap: 10px; color: var(--n-600); }
+  .crumbs [aria-current] { color: var(--n-800); }
+  .bl-head__title { margin-top: 40px; color: var(--n-800); }
+  .bl-head__text { max-width: 560px; margin-top: 24px; font-size: 15px; color: var(--n-800); }
+
+  .bl-list { padding: 24px 0 var(--block-pad); }
+  .bl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 16px; margin: 0; padding: 0; list-style: none; }
+  .post { display: flex; flex-direction: column; gap: 12px; color: var(--n-800); }
+  .post__media { display: block; overflow: hidden; clip-path: polygon(0 26px, 25.5px 0, 100% 0, 100% calc(100% - 27.5px), calc(100% - 33.2px) 100%, 0 100%); }
+  .post__media img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 239; object-fit: cover; transition: transform .8s var(--ease-out); }
+  .post:hover img { transform: scale(1.04); }
+  .post__tag { margin-top: 4px; color: var(--n-600); }
+  .post__title { max-width: 360px; transition: color .2s; }
+  .post:hover .post__title { color: var(--brand-orange); }
+  .post__lead { max-width: 370px; color: var(--n-600); }
+
+  @media (max-width: 767px) {
+    .bl-head { padding-top: 20px; }
+    .bl-head__title { margin-top: 32px; }
+    .bl-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>

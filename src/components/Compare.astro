@@ -5,6 +5,7 @@ import { compareSlides } from '../data/content';
 import flag from '../icons/flag.svg?raw';
 import fire from '../icons/fire.svg?raw';
 const total = String(compareSlides.length).padStart(2, '0');
+import { srcset800 } from '../lib/asset';
 ---
 <section class="compare screen" id="difference">
   <div class="wrap compare__inner" data-fit>
@@ -31,9 +32,9 @@ const total = String(compareSlides.length).padStart(2, '0');
     <div class="ba" data-ba data-reveal style="--pos:50%">
       {compareSlides.map((s, i) => (
         <div class={`ba__slide${i === 0 ? ' is-active' : ''}`} data-ba-slide aria-hidden={i === 0 ? 'false' : 'true'}>
-          <img class="ba__img" src={s.after} alt={`${s.title} — after`} width="794" height="393" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
+          <img class="ba__img" src={s.after} srcset={srcset800(s.after, 1588)} sizes="(max-width: 767px) 100vw, 794px" alt={`${s.title} — after`} width="794" height="393" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
           <div class="ba__after">
-            <img class="ba__img" src={s.before} alt={`${s.title} — before`} width="794" height="393" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
+            <img class="ba__img" src={s.before} srcset={srcset800(s.before, 1588)} sizes="(max-width: 767px) 100vw, 794px" alt={`${s.title} — before`} width="794" height="393" loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
           </div>
         </div>
       ))}

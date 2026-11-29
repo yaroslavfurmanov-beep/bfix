@@ -1,5 +1,5 @@
 ---
-import { asset } from '../lib/asset';
+import { asset, srcset800 } from '../lib/asset';
 import BrushCard from './BrushCard.astro';
 import Bricks from './Bricks.astro';
 import { servicesMid, servicesRight, servicesWallA, servicesWallB } from '../data/bricks';
@@ -30,7 +30,7 @@ const em = (px: number) => `${(px / 82).toFixed(4)}em`;
           <span>How can i</span>
           <b class="w7">be useful?</b>
         </h2>
-        <img class="services__tool" src={asset("/img/screwdriver.webp")} alt="Orange screwdriver" width="701" height="383" loading="lazy" data-card-tool />
+        <img class="services__tool" src={asset("/img/screwdriver.webp")} srcset={srcset800(asset("/img/screwdriver.webp"), 1402)} sizes="(max-width: 767px) 90vw, 701px" alt="Orange screwdriver" width="701" height="383" loading="lazy" data-card-tool />
         <p class="services__note t-h3" data-card-text>Send a photo and I'll tell you what your job costs, in writing</p>
       </BrushCard>
     </div>

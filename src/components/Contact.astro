@@ -28,7 +28,7 @@ const floaters = [
   { src: '/img/tool-left.webp', w: 560, h: 465, x: -128, y: -38, depth: 30 },
   { src: '/img/tool-right.webp', w: 470, h: 471, x: 958, y: -52, depth: 45 },
 ];
-import { leadsEndpoint } from '../data/site';
+import { leadsEndpoint, contacts } from '../data/site';
 ---
 <section class="contact screen" id="contact">
   <img class="contact__glove" src={asset("/img/glove.webp")} alt="Work glove" width="649" height="273" loading="lazy" data-reveal="right" />
@@ -101,8 +101,8 @@ import { leadsEndpoint } from '../data/site';
     ))}
 
     <h2 class="t-h1" data-reveal>or contact me<br /><b class="w7">direct</b></h2>
-    <a class="direct__big t-h2 w6" href="mailto:servicebfix@gmail.com" data-reveal>servicebfix@gmail.com</a>
-    <a class="direct__big direct__phone t-h2 w6" href="tel:+15619386333" data-reveal>+1 561 938 6333</a>
+    <a class="direct__big t-h2 w6" href={`mailto:${contacts.email}`} data-reveal>{contacts.email}</a>
+    <a class="direct__big direct__phone t-h2 w6" href={contacts.phoneHref} data-reveal>{contacts.phone}</a>
     <ul class="direct__msgr" data-reveal>
       {messengers.map((m) => (
         <li>

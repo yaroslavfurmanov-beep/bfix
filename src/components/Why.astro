@@ -1,5 +1,5 @@
 ---
-import { asset } from '../lib/asset';
+import { asset, srcset800 } from '../lib/asset';
 import IconTile from './IconTile.astro';
 import feat1 from '../icons/feat1.svg?raw';
 import feat2 from '../icons/feat2.svg?raw';
@@ -13,7 +13,7 @@ const features = [
 ---
 <section class="why screen" id="about">
   <div class="wrap why__inner" data-fit>
-    <img class="why__img" src={asset("/img/tools.webp")} alt="Handyman tools laid out on a workbench" width="843" height="584" loading="lazy" data-reveal="left" />
+    <img class="why__img" src={asset("/img/tools.webp")} srcset={srcset800(asset("/img/tools.webp"), 1686)} sizes="(max-width: 767px) 100vw, 843px" alt="Handyman tools laid out on a workbench" width="843" height="584" loading="lazy" data-reveal="left" />
     <div class="why__content">
       <h2 class="t-h1" data-reveal>Why choose<br /><b class="w7">me?</b></h2>
       <ul class="why__grid">

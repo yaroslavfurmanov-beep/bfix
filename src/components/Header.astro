@@ -11,6 +11,7 @@ const nav = [
   { label: 'Portfolio', href: asset('/portfolio/') },
 ];
 const promo = Array.from({ length: 14 });
+import { contacts } from '../data/site';
 ---
 <header class="header">
   <div class="wrap header__row">
@@ -21,17 +22,17 @@ const promo = Array.from({ length: 14 });
       <svg class="header__tab" viewBox="0 0 119 76" preserveAspectRatio="none" aria-hidden="true"><path d="M13.34 0L0 13.37V76H104.5L118.84 61.83V0H13.34Z" /></svg>
       <span class="header__mark" set:html={logo} />
     </a>
-    <a class="header__contact header__contact--mail t-label" href="mailto:bogdan_furman@gmail.com">
+    <a class="header__contact header__contact--mail t-label" href={`mailto:${contacts.email}`}>
       <span set:html={paperplane} />
-      <span class="header__email link">bogdan_furman@gmail.com</span>
+      <span class="header__email link">{contacts.email}</span>
     </a>
-    <a class="header__contact header__contact--tel t-label" href="tel:+12124567890">
+    <a class="header__contact header__contact--tel t-label" href={contacts.phoneHref}>
       <span set:html={phone} />
-      <span class="link">+1-212-456-7890</span>
+      <span class="link">{contacts.phone}</span>
     </a>
 
     <!-- phones only -->
-    <a class="header__m-call" href="tel:+12124567890" aria-label="Call +1-212-456-7890" set:html={phone} />
+    <a class="header__m-call" href={contacts.phoneHref} aria-label={`Call ${contacts.phone}`} set:html={phone} />
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-menu" data-burger>
       <span></span><span></span><span></span>
     </button>
@@ -43,12 +44,12 @@ const promo = Array.from({ length: 14 });
     {nav.map((n, i) => <a class="m-menu__link" href={n.href} style={`--i:${i}`}>{n.label}</a>)}
   </nav>
   <div class="m-menu__contacts">
-    <a href="mailto:bogdan_furman@gmail.com"><span set:html={paperplane} />bogdan_furman@gmail.com</a>
-    <a href="tel:+12124567890"><span set:html={phone} />+1-212-456-7890</a>
+    <a href={`mailto:${contacts.email}`}><span set:html={paperplane} />{contacts.email}</a>
+    <a href={contacts.phoneHref}><span set:html={phone} />{contacts.phone}</a>
   </div>
 </div>
 
-<a class="promo" href={`${asset('/')}#contact`} aria-label="10% off your first job — fill in the request form">
+<a class="promo" href={`${asset("/")}#contact`} aria-label="10% off your first job">
   <div class="promo__track" aria-hidden="true">
     {[0, 1].map(() => (
       <div class="promo__group">

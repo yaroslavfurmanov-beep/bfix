@@ -1,13 +1,19 @@
 ---
 import { asset } from '../lib/asset';
 import '@fontsource-variable/inter';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
-interface Props { title?: string; description?: string }
+interface Props { title?: string; description?: string; image?: string }
 const {
   title = 'BFIX — Handyman services in Florida',
   description = 'Handyman services in Florida you can trust: painting, repairs, caulking, turnover, exterior and demolition. 3 years, 110+ jobs.',
+  image = asset('/img/project-featured.webp'),
 } = Astro.props;
+// absolute URLs for link previews (Telegram, WhatsApp, Facebook) — SITE_URL is set by the deploy workflow
+const origin = Astro.site ? new URL(Astro.site).origin : '';
+const pageUrl = origin + Astro.url.pathname;
+const imageUrl = image.startsWith('http') ? image : origin + image;
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +23,16 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={asset("/favicon.svg")} />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#242424" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BFIX Service" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {origin && <meta property="og:url" content={pageUrl} />}
+    {origin && <meta property="og:image" content={imageUrl} />}
+    {origin && <link rel="canonical" href={pageUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>

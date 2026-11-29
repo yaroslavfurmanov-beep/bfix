@@ -45,8 +45,9 @@ import phone from '../icons/phone.svg?raw';
   // pick the 16:9 or 9:16 cut for the screen, skip it entirely for reduced motion / data saver
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveData = (navigator as any).connection?.saveData === true;
-  if (video && !reduce && !saveData) {
+  const conn = (navigator as any).connection;
+  const slow = conn?.saveData === true || /(^|-)2g$/.test(conn?.effectiveType || '');
+  if (video && !reduce && !slow) {
     const phone = window.matchMedia('(max-width: 767px)');
     let current = '';
     const load = () => {
@@ -59,8 +60,10 @@ import phone from '../icons/phone.svg?raw';
       video.play().catch(() => {});
     };
     video.addEventListener('playing', () => video.classList.add('is-playing'));
-    phone.addEventListener('change', load);
-    load();
+    phone.addEventListener('change', () => current && load());
+    // the poster is the first paint; the video only starts downloading once the page itself has loaded
+    const start = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 300));
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
   }
 </script>
 

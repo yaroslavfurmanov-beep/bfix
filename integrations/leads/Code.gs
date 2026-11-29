@@ -150,6 +150,8 @@ function setupCrm() {
   ss.setSpreadsheetLocale('en_US');
   ss.setSpreadsheetTimeZone('America/New_York');
 
+  // every sheet must exist before formulas point at it, otherwise they freeze as #REF!
+  [DASH, LEADS, CALC].forEach(function (n) { if (!ss.getSheetByName(n)) ss.insertSheet(n); });
   const leads = buildLeads(ss);
   migrateOldLeads(ss, leads);
   const calc = buildCalc(ss);
@@ -329,7 +331,7 @@ function buildDashboard(ss, calc) {
 
   // columns: A margin | B C D card | E gap | F G H card | I gap | J K L card | M gap | N O P card | Q margin
   const W = { 1: 24, 5: 16, 9: 16, 13: 16, 17: 24 };
-  for (let col = 1; col <= 17; col++) d.setColumnWidth(col, W[col] || 92);
+  for (let col = 1; col <= 17; col++) d.setColumnWidth(col, W[col] || 80);
   d.getRange(1, 1, 60, 17).setFontFamily('Arial').setFontColor('#242424').setVerticalAlignment('middle');
 
   const L = "'" + LEADS + "'!";
@@ -395,14 +397,14 @@ function buildDashboard(ss, calc) {
   };
   d.insertChart(opts(d.newChart().setChartType(Charts.ChartType.COLUMN).addRange(calc.getRange('D1:E400')).setNumHeaders(1), 'Ліди по днях')
     .setOption('colors', [PURPLE]).setOption('vAxis', { minValue: 0, format: '0' })
-    .setOption('width', 760).setOption('height', 300).setPosition(10, 2, 0, 0).build());
+    .setOption('width', 660).setOption('height', 300).setPosition(10, 2, 0, 0).build());
   d.insertChart(opts(d.newChart().setChartType(Charts.ChartType.PIE).addRange(calc.getRange('H1:I6')).setNumHeaders(1), 'Статус роботи')
     .setOption('legend', { position: 'right' }).setOption('pieHole', 0.45)
     .setOption('colors', WORK.map(function (w) { return C_WORK[w][1]; }))
-    .setOption('width', 470).setOption('height', 300).setPosition(10, 11, 0, 0).build());
+    .setOption('width', 420).setOption('height', 300).setPosition(10, 11, 0, 0).build());
   d.insertChart(opts(d.newChart().setChartType(Charts.ChartType.COLUMN).addRange(calc.getRange('D1:D400')).addRange(calc.getRange('F1:F400')).setNumHeaders(1), 'Зароблено по днях, $')
     .setOption('colors', [ORANGE]).setOption('vAxis', { minValue: 0, format: '$#,##0' })
-    .setOption('width', 760).setOption('height', 300).setPosition(27, 2, 0, 0).build());
+    .setOption('width', 660).setOption('height', 300).setPosition(27, 2, 0, 0).build());
 
   // services table
   d.getRange('K27:P27').merge().setValue('ПОСЛУГИ ЗА ПЕРІОД').setBackground(PURPLE).setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(9).setHorizontalAlignment('center');

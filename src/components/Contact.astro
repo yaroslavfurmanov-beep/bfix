@@ -28,6 +28,7 @@ const floaters = [
   { src: '/img/tool-left.webp', w: 560, h: 465, x: -128, y: -38, depth: 30 },
   { src: '/img/tool-right.webp', w: 470, h: 471, x: 958, y: -52, depth: 45 },
 ];
+import { leadsEndpoint } from '../data/site';
 ---
 <section class="contact screen" id="contact">
   <img class="contact__glove" src={asset("/img/glove.webp")} alt="Work glove" width="649" height="273" loading="lazy" data-reveal="right" />
@@ -43,7 +44,9 @@ const floaters = [
         <p class="t-h3 contact__aside-2">You will receive an honest assessment with no hidden fees or imposed services</p>
       </div>
 
-      <form class="form" data-form novalidate data-reveal>
+      <form class="form" data-form data-endpoint={leadsEndpoint} novalidate data-reveal>
+        <!-- spam trap: people never see or fill this field -->
+        <label class="visually-hidden" aria-hidden="true">Company<input name="company" type="text" tabindex="-1" autocomplete="off" /></label>
         <label class="field">
           <span class="visually-hidden">Your name</span>
           <span class="field__icon" set:html={icons.user} />
@@ -117,6 +120,7 @@ const floaters = [
 
 <style>
   .contact { overflow: hidden; }
+  .form.is-sending :global(.btn) { opacity: .6; pointer-events: none; }
   /* the arm comes in from the right edge of the screen, so the glove is never cut */
   .contact__glove {
     position: absolute;
@@ -248,7 +252,7 @@ const floaters = [
     .field input, .field textarea { font-size: 16px; } /* 16px+ stops iOS from zooming into the field */
     .field--area { height: 132px; margin-top: 0; }
     .form__foot { margin-top: 20px; }
-    .form__foot :global(.btn) { width: 100%; }
+  .form__foot :global(.btn) { width: 100%; }
 
     .direct { padding: 64px 0 24px; }
     .direct h2 { font-size: min(var(--m-h1), 10.4vw); }
@@ -265,11 +269,12 @@ const floaters = [
 <script>
   import { gsap } from 'gsap';
 
-  /* form: validates only, nothing is sent yet */
+  /* form: validate, then send to the leads endpoint (Google Apps Script → sheet, e-mail, Telegram) */
   const form = document.querySelector<HTMLFormElement>('[data-form]');
   const status = document.querySelector<HTMLElement>('[data-form-status]');
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (form.dataset.busy) return;
     let ok = true;
     form.querySelectorAll<HTMLInputElement>('[required]').forEach((f) => {
       const bad = !f.value.trim();
@@ -278,8 +283,33 @@ const floaters = [
     });
     if (!status) return;
     if (!ok) { status.textContent = 'Please add your name and number.'; return; }
-    status.textContent = "Thanks! I'll get back to you within 15 minutes.";
-    form.reset();
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      status.textContent = "Thanks! I'll get back to you within 15 minutes.";
+      form.reset();
+      return;
+    }
+    const data = new URLSearchParams();
+    new FormData(form).forEach((v, k) => data.append(k, String(v)));
+    data.append('page', document.title + ' — ' + location.href);
+
+    form.dataset.busy = '1';
+    form.classList.add('is-sending');
+    status.textContent = 'Sending…';
+    try {
+      // urlencoded body = "simple" request, so the browser sends it without a CORS preflight
+      const res = await fetch(endpoint, { method: 'POST', body: data });
+      const out = await res.json().catch(() => ({ ok: res.ok }));
+      if (!out.ok) throw new Error(out.error || 'failed');
+      status.textContent = "Thanks! I'll get back to you within 15 minutes.";
+      form.reset();
+    } catch {
+      status.textContent = 'Something went wrong. Please call or WhatsApp +1 561 938 6333.';
+    } finally {
+      delete form.dataset.busy;
+      form.classList.remove('is-sending');
+    }
   });
   form?.addEventListener('input', (e) => (e.target as HTMLElement).closest('.field')?.classList.remove('is-invalid'));
 

@@ -48,9 +48,9 @@ export const reviews = [
 ];
 
 export const articles = [
-  { tag: 'caulking', title: 'Why bathroom caulk turns black and peels in Florida', image: asset('/img/article.webp') },
-  { tag: 'painting', title: "Peeling paint outside? Here's what usually causes it", image: asset('/img/article.webp') },
-  { tag: 'turnover', title: 'Getting a rental ready between tenants: a simple checklist', image: asset('/img/article.webp') },
+  { tag: 'caulking', title: 'Why bathroom caulk turns black and peels in Florida', image: asset('/img/article-caulking.webp') },
+  { tag: 'painting', title: "Peeling paint outside? Here's what usually causes it", image: asset('/img/article-painting.webp') },
+  { tag: 'turnover', title: 'Getting a rental ready between tenants: a simple checklist', image: asset('/img/article-turnover.webp') },
 ];
 
 /* ---------- portfolio page ---------- */

@@ -40,7 +40,6 @@ const bricksR: [number, number][] = [[1190, 0], [1372, 0], [1281, 65], [1099, 65
             </button>
           ))}
         </div>
-        <p class="pf-count t-label" aria-live="polite" data-count-label><span data-count-num>{portfolio.length}</span> projects</p>
       </div>
     </section>
 
@@ -90,7 +89,6 @@ const bricksR: [number, number][] = [[1190, 0], [1372, 0], [1281, 65], [1099, 65
   const grid = document.querySelector<HTMLElement>('[data-grid]')!;
   const cards = [...grid.querySelectorAll<HTMLElement>('.pcase')];
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-  const num = document.querySelector<HTMLElement>('[data-count-num]')!;
   const empty = document.querySelector<HTMLElement>('[data-empty]')!;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -102,7 +100,6 @@ const bricksR: [number, number][] = [[1190, 0], [1372, 0], [1281, 65], [1099, 65
     });
     const show = cards.filter((c) => type === 'all' || c.dataset.types!.split(' ').includes(type));
     cards.forEach((c) => { c.hidden = !show.includes(c); });
-    num.textContent = String(show.length);
     empty.hidden = show.length > 0;
     if (animate && !reduce) gsap.fromTo(show, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: 'power3.out' });
     const url = new URL(location.href);
@@ -156,7 +153,6 @@ const bricksR: [number, number][] = [[1190, 0], [1372, 0], [1281, 65], [1099, 65
   .ftag.is-active:hover .ftag__shape path { fill: var(--brand-orange-light); stroke: var(--brand-orange-light); }
   .ftag:focus-visible { outline: 2px solid var(--n-800); outline-offset: 4px; }
 
-  .pf-count { margin-top: 20px; color: var(--n-400); }
 
   /* ---------- grid ---------- */
   .pf-list { padding: 0 0 var(--block-pad); }

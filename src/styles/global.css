@@ -116,9 +116,22 @@ html.header-hidden { --sticky-top: 24px; }
   .t-body    { font-size: 15px; line-height: 1.45; }
   h2.t-h1    { text-wrap: balance; }
 
-  /* decorative brick walls only where they don't get in the way */
-  .bricks { display: none; }
-  .bricks[data-m-show] { display: block; }
+  /* chamfered tiles: on phones the shape is drawn by CSS on the element itself instead of an
+     absolutely positioned SVG with a filter — iOS Safari re-rasterises those while scrolling
+     and they visibly shiver against the text */
+  .ch-tile { filter: none !important; }
+  .ch-tile > svg:first-child { display: none; }
+  .ch-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--tile-bg, var(--brand-orange));
+    clip-path: polygon(0 17.9%, 17.8% 0, 100% 0, 100% 80.7%, 82.2% 100%, 0 100%);
+  }
+  .ch-tile--56::before { clip-path: polygon(0 27.2%, 27.9% 0, 100% 0, 100% 73.8%, 73.1% 100%, 0 100%); }
+
+  /* decorative brick walls: drawn at half size on phones (see Bricks.astro) */
+  main, footer { overflow-x: clip; }
 
   /* horizontal card rail with the next card peeking in */
   .m-rail {

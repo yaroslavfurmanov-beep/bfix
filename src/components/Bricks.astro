@@ -19,13 +19,18 @@ const vw = maxX - minX + S;
 const vh = maxY - minY + S;
 const left = minX - origin[0] - S / 2;
 const top = minY - origin[1] - S / 2;
+// phones: the wall is drawn at half size and pinned to the nearer side of the screen
+const PAGE = 1400;
+const side = left + vw / 2 < PAGE / 2 ? 'l' : 'r';
+const right = PAGE - (left + vw);
 ---
 <svg
   class={`bricks ${cls}`}
   viewBox={`0 0 ${vw} ${vh}`}
   width={vw}
   height={vh}
-  style={`left:${left}px;top:${top}px`}
+  style={`left:${left}px;top:${top}px;--l:${left};--r:${right};--t:${top}`}
+  data-side={side}
   aria-hidden="true"
   data-bricks
 >
@@ -37,4 +42,10 @@ const top = minY - origin[1] - S / 2;
 <style>
   .bricks { position: absolute; z-index: -1; pointer-events: none; overflow: visible; }
   .bricks rect { fill: none; stroke: #D6D6D6; stroke-width: 3; }
+
+  @media (max-width: 767px) {
+    .bricks { --k: .5; top: calc(var(--t) * var(--k) * 1px) !important; transform: scale(var(--k)); }
+    .bricks[data-side='l'] { left: calc(var(--l) * var(--k) * 1px) !important; transform-origin: 0 0; }
+    .bricks[data-side='r'] { left: auto !important; right: calc(var(--r) * var(--k) * 1px); transform-origin: 100% 0; }
+  }
 </style>

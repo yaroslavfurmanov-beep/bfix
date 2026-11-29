@@ -97,7 +97,7 @@ const bricksP: [number, number][] = [[-120, 0], [62, 0], [-29, 65], [1190, 40], 
               <ol class="prose__steps">
                 {b.steps.map((s, i) => (
                   <li data-reveal>
-                    <span class="step-tile" aria-hidden="true"><svg viewBox="0 0 58 58"><polygon points="0,10.37 10.34,0 58,0 58,46.83 47.66,58 0,58" /></svg><span>{String(i + 1).padStart(2, '0')}</span></span>
+                    <span class="step-tile ch-tile" aria-hidden="true"><svg viewBox="0 0 58 58"><polygon points="0,10.37 10.34,0 58,0 58,46.83 47.66,58 0,58" /></svg><span>{String(i + 1).padStart(2, '0')}</span></span>
                     <div><p class="prose__step-title w6">{s.title}</p><p>{s.text}</p></div>
                   </li>
                 ))}

@@ -104,7 +104,7 @@ const floaters = [
       {messengers.map((m) => (
         <li>
           <a class="msgr" href={m.href} aria-label={m.label} target={m.ext ? '_blank' : undefined} rel={m.ext ? 'noopener' : undefined}>
-            <span class="msgr__tile" aria-hidden="true">
+            <span class="msgr__tile ch-tile ch-tile--56" aria-hidden="true">
               <svg class="msgr__shape" viewBox="0 0 56 56"><path d="M0 15.2233V56H40.9231L56 41.3204V0H15.6353L0 15.2233Z" /></svg>
               <span class="msgr__icon" set:html={m.icon} />
             </span>
@@ -237,15 +237,8 @@ const floaters = [
 
   /* ---------- phones ---------- */
   @media (max-width: 767px) {
-    /* glove comes in from the right edge above the title */
-    .contact { padding-top: calc(min(74vw, 340px) * .42 + 40px); }
-    .contact__glove {
-      left: auto;
-      right: -14vw;
-      top: 28px;
-      width: min(74vw, 340px);
-      height: auto;
-    }
+    /* phones: no glove */
+    .contact__glove { display: none; }
     .contact__title { width: auto; margin-left: 0; text-align: left; }
     .contact__grid { display: block; margin-top: 24px; }
     .contact__aside { padding-left: 0; }

@@ -69,6 +69,11 @@ const bricksC: [number, number][] = [[-120, 0], [62, 0], [-29, 65], [1190, 30], 
               </li>
             ))}
           </ul>
+          <button class="gal-hint t-label" type="button" data-open-gallery="0">
+            <span class="gal-hint__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" /></svg></span>
+            <span class="gal-hint__d">Click a photo to open the gallery</span><span class="gal-hint__m">Tap a photo to see all <b>{gallery.length} photos &amp; videos</b></span>
+            <span class="gal-hint__n">· {gallery.length} photos &amp; videos</span>
+          </button>
         </div>
 
         <header class="pj-title">
@@ -79,7 +84,7 @@ const bricksC: [number, number][] = [[-120, 0], [62, 0], [-29, 65], [1190, 30], 
           {stats.map((s) => (
             <li class="stat" data-reveal>
               <span class="stat__bg" set:html={cardBg} />
-              <span class="stat__tile">
+              <span class="stat__tile ch-tile">
                 <svg class="stat__tile-shape" viewBox="0 0 108 108" aria-hidden="true"><polygon points="0,19.3 19.3,0 108,0 108,87.2 88.7,108 0,108" /></svg>
                 <span class="stat__icon" set:html={s.icon} />
               </span>
@@ -104,7 +109,7 @@ const bricksC: [number, number][] = [[-120, 0], [62, 0], [-29, 65], [1190, 30], 
                 {s.images.map((im) => <img class="cut" src={img(im)} alt={s.title.replace('|', ' ')} loading="lazy" />)}
               </div>
               <div class="step__body" data-reveal>
-                <p class="step__num"><svg viewBox="0 0 58 58" aria-hidden="true"><polygon points="0,10.37 10.34,0 58,0 58,46.83 47.66,58 0,58" /></svg><span>{String(i + 1).padStart(2, '0')}</span></p>
+                <p class="step__num ch-tile"><svg viewBox="0 0 58 58" aria-hidden="true"><polygon points="0,10.37 10.34,0 58,0 58,46.83 47.66,58 0,58" /></svg><span>{String(i + 1).padStart(2, '0')}</span></p>
                 <h3 class="step__title">{s.title.split('|').map((l, k) => <>{k > 0 && <br />}{l}</>)}</h3>
                 <p class="t-body step__text">{s.text}</p>
               </div>
@@ -261,7 +266,14 @@ const bricksC: [number, number][] = [[-120, 0], [62, 0], [-29, 65], [1190, 30], 
   .thumb:hover img { transform: scale(1.05); }
   .thumb:focus-visible { outline: 3px solid var(--brand-orange); outline-offset: 3px; }
 
-  .pj-title { margin-top: 64px; text-align: center; }
+  .gal-hint { display: flex; align-items: center; gap: 10px; margin: 20px auto 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--n-600); transition: color .2s; }
+  .gal-hint:hover { color: var(--n-800); }
+  .gal-hint__icon { display: grid; place-items: center; width: 28px; height: 28px; color: var(--white); background: var(--brand-orange);
+    clip-path: polygon(0 7px, 7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%); }
+  .gal-hint__n { color: var(--brand-orange); }
+  .gal-hint__m { display: none; }
+  .gal-hint:focus-visible { outline: 2px solid var(--n-800); outline-offset: 4px; }
+  .pj-title { margin-top: 48px; text-align: center; }
   .pj-title__lead { max-width: 534px; margin: 0 auto; font-size: 15px; color: var(--n-800); }
 
   .stats { display: grid; grid-template-columns: repeat(3, 389px); justify-content: space-between; align-items: start; margin: 56px 0 0; padding: 0; list-style: none; }
@@ -357,6 +369,13 @@ const bricksC: [number, number][] = [[-120, 0], [62, 0], [-29, 65], [1190, 30], 
     .thumbs { gap: 8px; margin-top: -40px; padding: 0 8px; }
     .thumbs li { flex: 1; min-width: 0; }
     .thumb { width: 100%; height: auto; aspect-ratio: 320 / 220; clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+    .gal-hint { margin-top: 16px; gap: 8px; font-size: 12px; white-space: nowrap; }
+    .gal-hint__icon { width: 24px; height: 24px; }
+    .gal-hint__d { display: none; }
+    .gal-hint__m { display: inline; }
+    .gal-hint__m b { color: var(--brand-orange); font-weight: inherit; }
+    .gal-hint__n { display: none; }
+    .pj-title { margin-top: 32px; }
         .stats { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; padding-bottom: 0; }
     .stat { height: auto; min-height: 220px; padding: 120px 24px 32px; }
     .stat:nth-child(2) { margin-top: 0; }

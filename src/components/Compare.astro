@@ -12,7 +12,7 @@ const total = String(compareSlides.length).padStart(2, '0');
     <Bricks bricks={compareRight} origin={[0, 1736]} />
 
     <div class="compare__head" data-reveal>
-      <span class="ctile" aria-hidden="true">
+      <span class="ctile ch-tile" aria-hidden="true">
         <svg class="ctile__shape" viewBox="0 0 58 58"><polygon points="0,10.37 10.34,0 58,0 58,46.83 47.66,58 0,58" /></svg>
         <span class="ctile__icon ctile__icon--flag" set:html={flag} />
       </span>
@@ -22,7 +22,7 @@ const total = String(compareSlides.length).padStart(2, '0');
         <p class="t-body compare__sub">Real jobs from around Florida.<br />Drag the slider to see each one before and after.</p>
       </div>
       <span class="compare__line" aria-hidden="true"></span>
-      <span class="ctile" aria-hidden="true">
+      <span class="ctile ch-tile" aria-hidden="true">
         <svg class="ctile__shape" viewBox="0 0 58 58"><polygon points="0,10.37 10.34,0 58,0 58,46.83 47.66,58 0,58" /></svg>
         <span class="ctile__icon ctile__icon--fire" set:html={fire} />
       </span>
@@ -205,8 +205,7 @@ const total = String(compareSlides.length).padStart(2, '0');
     .compare__text { width: auto; flex: 1; max-width: 312px; }
     .compare__line { width: 12px; }
     /* no live drop-shadow on phones: iOS re-rasterises the filter while scrolling and the tiles shimmer */
-    .ctile { width: 44px; height: 44px; filter: none; transform: translateZ(0); }
-    .compare__head { transform: translateZ(0); }
+    .ctile { width: 44px; height: 44px; --tile-bg: var(--n-100); }
     .arrow--outline, .arrow--solid { filter: none; }
     .ctile__icon--flag :global(svg) { width: 18px; height: 17px; }
     .ctile__icon--fire :global(svg) { width: 20px; height: 19px; }

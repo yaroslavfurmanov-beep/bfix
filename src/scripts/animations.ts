@@ -5,9 +5,17 @@ gsap.registerPlugin(ScrollTrigger);
 
 import { fitScreens } from './fit';
 
+// phones: the browser toolbar collapsing/expanding while scrolling fires 'resize' with a new height —
+// re-measuring then makes elements jump, so only a real width change (rotation, window resize) re-fits.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 fitScreens();
 let resizeTimer = 0;
+let lastW = window.innerWidth;
+const phone = () => window.matchMedia('(max-width: 767px)').matches;
 window.addEventListener('resize', () => {
+  if (phone() && window.innerWidth === lastW) return;
+  lastW = window.innerWidth;
   clearTimeout(resizeTimer);
   resizeTimer = window.setTimeout(() => { fitScreens(); ScrollTrigger.refresh(); }, 150);
 });

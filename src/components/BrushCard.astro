@@ -4,9 +4,16 @@ import orange from '../icons/card-orange.svg?raw';
 import green from '../icons/card-green.svg?raw';
 interface Props { color?: 'orange' | 'green'; class?: string }
 const { color = 'orange', class: cls = '' } = Astro.props;
+const svg = color === 'green' ? green : orange;
+// phones: the same artwork without the card mask, so the brush strokes run past the card edges
+const loose = svg
+  .replace(/<mask[\s\S]*?<\/mask>/, '')
+  .replace(/ mask="url\(#[^)]+\)"/, '')
+  .replace('<svg ', '<svg style="overflow:visible" ');
 ---
 <div class={`bcard bcard--${color} ${cls}`}>
-  <div class="bcard__bg" set:html={color === 'green' ? green : orange} />
+  <div class="bcard__bg bcard__bg--masked" set:html={svg} />
+  <div class="bcard__bg bcard__bg--loose" set:html={loose} />
   <slot />
 </div>
 
@@ -21,6 +28,7 @@ const { color = 'orange', class: cls = '' } = Astro.props;
     inset: 0;
   }
   .bcard__bg :global(svg) { position: absolute; }
+  .bcard__bg--loose { display: none; }
   /* exported SVGs carry their own offsets (brush overflow / baked shadow) */
   .bcard--orange .bcard__bg :global(svg) { left: -37px; top: -40px; width: 666px; height: 672px; }
   .bcard--green .bcard__bg :global(svg) { left: -52.7px; top: -48.7px; width: 698px; height: 669px; }
@@ -33,6 +41,8 @@ const { color = 'orange', class: cls = '' } = Astro.props;
       aspect-ratio: 1;
       container-type: inline-size;
     }
+    .bcard__bg--masked { display: none; }
+    .bcard__bg--loose { display: block; }
     .bcard--orange .bcard__bg :global(svg) { left: -6.25%; top: -6.76%; width: 112.5%; height: 113.51%; }
     .bcard--green .bcard__bg :global(svg) { left: -8.9%; top: -8.23%; width: 117.9%; height: 113.01%; }
   }

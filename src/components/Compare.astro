@@ -204,7 +204,10 @@ const total = String(compareSlides.length).padStart(2, '0');
   @media (max-width: 767px) {
     .compare__text { width: auto; flex: 1; max-width: 312px; }
     .compare__line { width: 12px; }
-    .ctile { width: 44px; height: 44px; }
+    /* no live drop-shadow on phones: iOS re-rasterises the filter while scrolling and the tiles shimmer */
+    .ctile { width: 44px; height: 44px; filter: none; transform: translateZ(0); }
+    .compare__head { transform: translateZ(0); }
+    .arrow--outline, .arrow--solid { filter: none; }
     .ctile__icon--flag :global(svg) { width: 18px; height: 17px; }
     .ctile__icon--fire :global(svg) { width: 20px; height: 19px; }
     .ba {

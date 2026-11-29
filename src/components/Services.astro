@@ -13,6 +13,8 @@ import turnover from '../icons/svc/turnover.svg?raw';
 import exterior from '../icons/svc/exterior.svg?raw';
 import demolition from '../icons/svc/demolition.svg?raw';
 const icons: Record<string, string> = { paint, repairs, caulking, turnover, exterior, demolition };
+// icon geometry is measured against the 82px desktop title; em keeps it locked to the title at any font size
+const em = (px: number) => `${(px / 82).toFixed(4)}em`;
 ---
 <section class="services" id="services">
   <div class="wrap services__grid">
@@ -41,7 +43,7 @@ const icons: Record<string, string> = { paint, repairs, caulking, turnover, exte
             <span
               class="service__icon"
               aria-hidden="true"
-              style={`${s.icon.side === 'r' ? 'left' : 'right'}:calc(100% + ${s.icon.side === 'r' ? s.icon.dx : -s.icon.dx - s.icon.w}px);top:${s.icon.dy}px;width:${s.icon.w}px;height:${s.icon.h}px`}
+              style={`${s.icon.side === 'r' ? 'left' : 'right'}:calc(100% + ${em(s.icon.side === 'r' ? s.icon.dx : -s.icon.dx - s.icon.w)});top:${em(s.icon.dy)};width:${em(s.icon.w)};height:${em(s.icon.h)}`}
               set:html={icons[s.title.toLowerCase()]}
             />
             {s.title}

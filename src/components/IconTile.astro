@@ -21,4 +21,6 @@ const { icon } = Astro.props;
   }
   .tile__shape { position: absolute; inset: 0; fill: var(--brand-orange); }
   .tile__icon { position: relative; display: grid; }
+  /* phones: no live filter while scrolling (iOS shimmer) */
+  @media (max-width: 767px) { .tile { filter: none; transform: translateZ(0); } }
 </style>

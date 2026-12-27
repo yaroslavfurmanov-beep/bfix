@@ -87,7 +87,7 @@ export const portfolio: PortfolioItem[] = [
   { title: 'New backyard deck', text: 'Old patio pavers covered with a raised deck and a new railing.', types: ['exterior', 'repairs'], image: asset('/img/ba/yarddeck-after.webp'), before: asset('/img/ba/yarddeck-before.webp') },
   { title: 'Rental turnover', text: 'Paint, wood-look tile and the full punch list between tenants.', types: ['turnover', 'paint', 'repairs'], image: asset('/img/project-rental.webp') },
   { title: 'Driveway pressure washing', text: 'Years of mildew and tire marks off the pavers in one visit.', types: ['exterior'], image: asset('/img/ba/wash-after.webp'), before: asset('/img/ba/wash-before.webp') },
-  { title: 'Balcony deck restored', text: 'Rotten boards replaced, deck sanded and stained.', types: ['exterior', 'repairs', 'paint'], image: asset('/img/ba/balcony-after.webp'), before: asset('/img/ba/balcony-before.webp') },
+  { title: 'Balcony deck restored', text: 'Rotten boards replaced, deck sanded and stained.', types: ['exterior', 'repairs', 'paint'], image: asset('/img/ba/balcony-after.webp'), before: asset('/img/ba/balcony-before.webp'), href: asset('/projects/balcony-deck/') },
   { title: 'Bathtub refinished & re-caulked', text: 'Stained anti-slip surface cleaned up, old bead out, fresh caulk line.', types: ['caulking', 'repairs'], image: asset('/img/ba/tub-after.webp'), before: asset('/img/ba/tub-before.webp') },
   { title: 'Drywall damage patched', text: 'Hole cut out, patched, textured and painted to match the wall.', types: ['repairs', 'paint'], image: asset('/img/ba/drywall-after.webp'), before: asset('/img/ba/drywall-before.webp') },
 ];

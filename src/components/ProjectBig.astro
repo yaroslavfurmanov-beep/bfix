@@ -1,0 +1,390 @@
+---
+/**
+ * Project page for big projects: the page IS a scroll-driven video walkthrough.
+ * First screen = the video with the title on it; scrolling plays the video and
+ * a card describes every room. After the video: key numbers and the photo gallery.
+ */
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import WhatsApp from './WhatsApp.astro';
+import Contact from './Contact.astro';
+import Bricks from './Bricks.astro';
+import Lightbox from './Lightbox.astro';
+import StatCards from './StatCards.astro';
+import { asset } from '../lib/asset';
+import type { Tour } from '../data/tours';
+import type { GalleryItem } from '../data/projects';
+import flag from '../icons/flag.svg?raw';
+import fire from '../icons/fire.svg?raw';
+
+interface Props {
+  tour: Tour;
+  lead: string;
+  stats: { icon: string; value: string; note: string }[];
+  gallery: GalleryItem[];
+}
+const { tour: t, lead, stats, gallery } = Astro.props;
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const total = t.chapters.length;
+// scroll length: ~9% of the screen height per second of video, plus one screen for the sticky stage
+const scrollVh = Math.round(t.duration * 9) + 100;
+const data = JSON.stringify({
+  duration: t.duration,
+  desktop: t.video.desktop,
+  mobile: t.video.mobile,
+  chapters: t.chapters.map((c) => ({ from: c.from, to: c.to, after: c.after ?? null, state: c.state ?? null })),
+});
+const TILES = 8;
+const tiles = gallery.slice(0, TILES);
+const more = gallery.length - TILES;
+const count = `${gallery.length} ${gallery.some((g) => g.type === 'video') ? 'photos & videos' : 'photos'}`;
+
+const bricksL: [number, number][] = [[-150, 120], [32, 120], [-59, 185], [-150, 250]];
+const bricksR: [number, number][] = [[1190, 60], [1372, 60], [1281, 125], [1099, 125], [1190, 190]];
+---
+<Base title={`${t.title} in ${t.place} — BFIX project`} description={lead} image={t.video.poster}>
+  <Header />
+  <main>
+    <!-- ============ 1. the walkthrough: first screen + scroll-driven video ============ -->
+    <section class="tour is-intro" id="top" data-tour={data} style={`--len:${scrollVh}vh`}>
+      <div class="tour__stage">
+        <video class="tour__video" data-tour-video muted playsinline preload="none" poster={t.video.poster} aria-hidden="true"></video>
+        <div class="tour__shade" aria-hidden="true"></div>
+
+        <header class="tour__intro">
+          <nav class="crumbs t-label" aria-label="Breadcrumbs">
+            <a href={asset('/')}>Home</a><span>/</span><a href={asset('/portfolio/')}>Portfolio</a><span>/</span><span aria-current="page">{t.place}</span>
+          </nav>
+          <p class="t-label tour__tags">{t.tags}</p>
+          <h1 class="t-h1 tour__h1">{t.title}<br /><b class="w7">in {t.place}</b></h1>
+          <p class="tour__lead">{t.lead}</p>
+          <p class="tour__cue t-label">
+            <span class="tour__mouse" aria-hidden="true"><i></i></span>
+            <span data-tour-status>Scroll to walk through the house</span>
+          </p>
+        </header>
+
+        <p class="tour__state t-label" data-tour-state data-state="before" aria-hidden="true">
+          <span class="tour__state-b"><span set:html={flag} />Before</span>
+          <span class="tour__state-a"><span set:html={fire} />After</span>
+        </p>
+
+        <ol class="tour__nav" aria-label="Rooms">
+          {t.chapters.map((c, i) => (
+            <li><button type="button" data-tour-go={i}><span class="tour__nav-no">{pad(i + 1)}</span><span class="tour__nav-name">{c.title}</span></button></li>
+          ))}
+        </ol>
+
+        <div class="tour__cards">
+          {t.chapters.map((c, i) => (
+            <article class="tour__card" data-tour-card={i} aria-hidden="true">
+              <p class="tour__no" aria-hidden="true"><span>{pad(i + 1)}</span><span class="tour__of">/ {pad(total)}</span></p>
+              <h2 class="tour__title">{c.title}</h2>
+              <p class="tour__text">{c.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="tour__bar" aria-hidden="true">
+          {t.chapters.map((c) => <span style={`flex:${c.to - c.from}`}><i data-tour-fill></i></span>)}
+        </div>
+
+        <p class="tour__loading t-label" data-tour-loading><span class="tour__spinner" aria-hidden="true"></span><span data-tour-pct>Loading the walkthrough…</span></p>
+      </div>
+    </section>
+
+    <!-- the same content without scroll-driven video (reduced motion, no JavaScript) -->
+    <section class="plain">
+      <div class="wrap">
+        <nav class="crumbs crumbs--dark t-label" aria-label="Breadcrumbs">
+          <a class="link" href={asset('/')}>Home</a><span>/</span><a class="link" href={asset('/portfolio/')}>Portfolio</a><span>/</span><span aria-current="page">{t.place}</span>
+        </nav>
+        <p class="t-label plain__tags">{t.tags}</p>
+        <p class="t-h1 plain__h1">{t.title}<br /><b class="w7">in {t.place}</b></p>
+        <video class="plain__video" controls muted playsinline preload="none" poster={t.video.poster} src={t.video.desktop}></video>
+        <ol class="plain__list">
+          {t.chapters.map((c, i) => <li><b>{pad(i + 1)} · {c.title}.</b> {c.text}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 2. key numbers ============ -->
+    <section class="facts">
+      <div class="wrap">
+        <Bricks bricks={bricksL} origin={[0, 0]} />
+        <Bricks bricks={bricksR} origin={[0, 0]} />
+        <h2 class="t-h1 facts__title" data-reveal>The project<br /><b class="w7">in numbers</b></h2>
+        <p class="t-body facts__lead" data-reveal>{lead}</p>
+        <StatCards items={stats} />
+      </div>
+    </section>
+
+    <!-- ============ 3. gallery ============ -->
+    <section class="gal">
+      <div class="wrap">
+        <h2 class="t-h1 gal__title" data-reveal>Photo<br /><b class="w7">gallery</b></h2>
+        <p class="t-body gal__lead" data-reveal>{count} from the job, from the first day to the finished house.</p>
+        <ul class="gal__grid">
+          {tiles.map((g, i) => (
+            <li data-reveal>
+              <button class="gal__tile" type="button" data-open-gallery={i} aria-label={i === TILES - 1 && more > 0 ? `Open the gallery — ${more} more` : `Open: ${g.alt}`}>
+                <img src={g.type === 'video' ? g.poster : g.src} alt="" loading="lazy" />
+                {g.type === 'video' && <span class="gal__play" aria-hidden="true"></span>}
+                {i === TILES - 1 && more > 0 && <span class="gal__more" aria-hidden="true">+{more}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 4. form + contact me direct ============ -->
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsApp />
+  <Lightbox items={gallery} />
+</Base>
+
+<script>
+  import '../scripts/animations';
+
+  type Ch = { from: number; to: number; after: number | null; state: 'before' | 'after' | null };
+  const tour = document.querySelector<HTMLElement>('[data-tour]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (tour && !reduce) {
+    const root = document.documentElement;
+    root.classList.add('has-tour');
+    const cfg = JSON.parse(tour.dataset.tour!) as { duration: number; desktop: string; mobile: string; chapters: Ch[] };
+    const video = tour.querySelector<HTMLVideoElement>('[data-tour-video]')!;
+    const cards = [...tour.querySelectorAll<HTMLElement>('[data-tour-card]')];
+    const navBtns = [...tour.querySelectorAll<HTMLButtonElement>('[data-tour-go]')];
+    const fills = [...tour.querySelectorAll<HTMLElement>('[data-tour-fill]')];
+    const stateEl = tour.querySelector<HTMLElement>('[data-tour-state]')!;
+    const pct = tour.querySelector<HTMLElement>('[data-tour-pct]')!;
+    const status = tour.querySelector<HTMLElement>('[data-tour-status]')!;
+    const end = cfg.duration - 0.05;
+    const INTRO = 1.4; // seconds of video the title stays on screen
+
+    // the header sits above the stage at the top of the page: keep the first screen clear of it
+    const setTop = () => tour.style.setProperty('--top', `${tour.offsetTop}px`);
+    setTop();
+    window.addEventListener('resize', setTop);
+
+    /* ---- load the whole file first: seeking inside a local copy is instant, so scrubbing stays smooth ---- */
+    const src = window.matchMedia('(max-width: 767px)').matches ? cfg.mobile : cfg.desktop;
+    let ready = false;
+    const onReady = () => {
+      ready = true;
+      tour.classList.add('is-ready');
+      status.textContent = 'Scroll to walk through the house';
+    };
+    const setPct = (p: number) => {
+      const txt = `Loading the walkthrough… ${Math.round(p * 100)}%`;
+      pct.textContent = txt;
+      status.textContent = txt;
+    };
+    (async () => {
+      try {
+        const res = await fetch(src);
+        if (!res.ok || !res.body) throw new Error(String(res.status));
+        const size = Number(res.headers.get('content-length')) || 0;
+        const reader = res.body.getReader();
+        const parts: Uint8Array[] = [];
+        let got = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          parts.push(value);
+          got += value.length;
+          if (size) setPct(got / size);
+        }
+        video.src = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+      } catch {
+        video.src = src; // stream it instead
+        video.preload = 'auto';
+      }
+      video.load();
+      video.addEventListener('loadeddata', onReady, { once: true });
+    })();
+
+    // iOS only lets a video seek after it has played once; a muted play/pause on the first touch unlocks it
+    const unlock = () => { video.play().then(() => video.pause()).catch(() => {}); };
+    window.addEventListener('touchstart', unlock, { once: true, passive: true });
+
+    /* ---- scroll → time ---- */
+    let target = 0;
+    let cur = 0;
+    let shown = -2;
+    let state = '';
+    let inTour = false;
+
+    const render = () => {
+      const intro = cur < INTRO;
+      let i = cfg.chapters.findIndex((c) => cur < c.to);
+      if (i === -1) i = cfg.chapters.length - 1;
+      const active = intro ? -1 : i;
+      if (active !== shown) {
+        tour.classList.toggle('is-intro', intro);
+        cards.forEach((c, k) => {
+          c.classList.toggle('is-active', k === active);
+          c.setAttribute('aria-hidden', k === active ? 'false' : 'true');
+        });
+        navBtns.forEach((b, k) => b.toggleAttribute('aria-current', k === active));
+        shown = active;
+      }
+      const c = cfg.chapters[i];
+      const s = c.state ?? (c.after !== null && cur >= c.after ? 'after' : 'before');
+      if (s !== state) { stateEl.dataset.state = s; state = s; }
+      fills.forEach((f, k) => {
+        const ch = cfg.chapters[k];
+        f.style.transform = `scaleX(${Math.min(1, Math.max(0, (cur - ch.from) / (ch.to - ch.from)))})`;
+      });
+    };
+
+    const tick = () => {
+      const r = tour.getBoundingClientRect();
+      const span = tour.offsetHeight - window.innerHeight;
+      // the floating WhatsApp button would sit on the room card, so it steps aside inside the walkthrough
+      const now = r.top < 1 && r.bottom > window.innerHeight - 1;
+      if (now !== inTour) { root.classList.toggle('tour-active', now); inTour = now; }
+      target = Math.min(1, Math.max(0, -r.top / span)) * end;
+      cur += (target - cur) * 0.16;
+      if (Math.abs(target - cur) < 0.004) cur = target;
+      if (ready && !video.seeking && Math.abs(video.currentTime - cur) > 1 / 48) video.currentTime = cur;
+      render();
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    /* ---- jump to a room ---- */
+    navBtns.forEach((b, k) => b.addEventListener('click', () => {
+      const span = tour.offsetHeight - window.innerHeight;
+      const at = (Math.max(cfg.chapters[k].from, INTRO) + 0.3) / end;
+      window.scrollTo({ top: tour.offsetTop + span * at, behavior: 'smooth' });
+    }));
+  }
+</script>
+
+<style>
+  /* ---------- walkthrough ---------- */
+  .tour { display: none; position: relative; height: var(--len); background: var(--n-900); }
+  :global(html.has-tour) .tour { display: block; }
+  .tour__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .tour__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--n-900); }
+  .tour__shade { position: absolute; inset: 0; pointer-events: none; transition: background-color .5s;
+    background: linear-gradient(90deg, rgba(20,20,20,.55) 0%, rgba(20,20,20,0) 45%), linear-gradient(0deg, rgba(20,20,20,.6) 0%, rgba(20,20,20,0) 40%); }
+  .tour.is-intro .tour__shade { background-color: rgba(20,20,20,.5); }
+
+  /* first screen: title on the video */
+  .tour__intro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px var(--top, 90px); text-align: center; color: var(--white);
+    transition: opacity .4s, transform .6s var(--ease-out); }
+  .tour:not(.is-intro) .tour__intro { opacity: 0; transform: translateY(-24px); pointer-events: none; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tour__intro .crumbs { position: absolute; left: max(32px, calc(50% - 700px)); top: 28px; color: rgba(255,255,255,.7); }
+  .tour__intro .crumbs a:hover, .tour__intro .crumbs [aria-current] { color: var(--white); }
+  .tour__tags { color: var(--white); text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+  .tour__h1 { margin-top: 16px; color: var(--white); text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+  .tour__lead { max-width: 540px; margin-top: 24px; font-size: 17px; line-height: 1.5; color: rgba(255,255,255,.9); }
+  .tour__cue { display: inline-flex; align-items: center; gap: 12px; margin-top: 40px; padding: 12px 18px; background: var(--brand-orange);
+    clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+  .tour__mouse { position: relative; width: 18px; height: 28px; border: 2px solid currentColor; border-radius: 10px; }
+  .tour__mouse i { position: absolute; left: 50%; top: 5px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: currentColor; animation: cue 1.6s var(--ease-out) infinite; }
+  @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(8px); opacity: 0; } 100% { opacity: 0; } }
+
+  .tour__state { position: absolute; left: max(32px, calc(50% - 700px)); top: 120px; display: flex; color: var(--white); transition: opacity .3s; }
+  .tour.is-intro .tour__state, .tour.is-intro .tour__nav, .tour.is-intro .tour__bar { opacity: 0; pointer-events: none; }
+  .tour__state > span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; transition: opacity .35s, transform .45s var(--ease-out);
+    clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%); }
+  .tour__state :global(svg) { width: 16px; height: 16px; display: block; }
+  .tour__state-b { background: rgba(36,36,36,.85); }
+  .tour__state-a { position: absolute; left: 0; top: 0; background: var(--brand-orange); }
+  .tour__state[data-state='before'] .tour__state-a { opacity: 0; transform: translateY(-6px); }
+  .tour__state[data-state='after'] .tour__state-b { opacity: 0; transform: translateY(6px); }
+
+  .tour__nav { position: absolute; right: max(32px, calc(50% - 700px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; transition: opacity .3s; }
+  .tour__nav button { display: flex; align-items: center; justify-content: flex-end; gap: 12px; width: 100%; padding: 6px 0; border: 0; background: none; cursor: pointer; color: rgba(255,255,255,.55); font: inherit; text-align: right; transition: color .25s; }
+  .tour__nav-name { font-size: 13px; font-weight: 600; letter-spacing: -.01em; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+  .tour__nav-no { order: 2; display: grid; place-items: center; width: 30px; height: 30px; font-size: 12px; font-weight: 700; color: var(--white); background: rgba(36,36,36,.7);
+    clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%); transition: background .25s; }
+  .tour__nav button:hover, .tour__nav button[aria-current] { color: var(--white); }
+  .tour__nav button[aria-current] .tour__nav-no { background: var(--brand-orange); }
+  .tour__nav button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+  .tour__cards { position: absolute; left: max(32px, calc(50% - 700px)); bottom: 96px; width: min(520px, calc(100% - 64px)); }
+  .tour__card { position: absolute; left: 0; bottom: 0; width: 100%; padding: 32px 36px 34px; color: var(--n-100); background: rgba(36,36,36,.88);
+    clip-path: polygon(0 26px, 26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+    opacity: 0; transform: translateY(18px); transition: opacity .35s, transform .5s var(--ease-out); pointer-events: none; }
+  .tour__card.is-active { opacity: 1; transform: none; }
+  .tour__no { display: flex; align-items: baseline; gap: 8px; margin: 0; font-weight: 700; }
+  .tour__no span:first-child { display: grid; place-items: center; width: 48px; height: 48px; font-size: 20px; letter-spacing: -.04em; color: var(--white); background: var(--brand-orange);
+    clip-path: polygon(0 17.9%, 17.8% 0, 100% 0, 100% 80.7%, 82.2% 100%, 0 100%); }
+  .tour__of { font-size: 14px; color: #8a8a8a; }
+  .tour__title { margin-top: 16px; font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -.04em; text-transform: uppercase; }
+  .tour__text { margin-top: 14px; font-size: 16px; line-height: 1.5; color: #c9c9c9; }
+
+  .tour__bar { position: absolute; left: max(32px, calc(50% - 700px)); right: max(32px, calc(50% - 700px)); bottom: 40px; display: flex; gap: 4px; height: 4px; transition: opacity .3s; }
+  .tour__bar span { position: relative; overflow: hidden; background: rgba(255,255,255,.25); }
+  .tour__bar i { position: absolute; inset: 0; background: var(--brand-orange); transform: scaleX(0); transform-origin: 0 50%; }
+
+  .tour__loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; padding: 14px 20px; color: var(--white); background: rgba(36,36,36,.85); transition: opacity .4s; }
+  .tour.is-ready .tour__loading, .tour.is-intro .tour__loading { opacity: 0; pointer-events: none; }
+  .tour__spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.3); border-top-color: var(--brand-orange); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+
+  :global(html.tour-active .wa) { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  :global(.wa) { transition: opacity .3s, transform .3s; }
+
+  /* ---------- plain version ---------- */
+  .plain { padding: 32px 0 0; }
+  :global(html.has-tour) .plain { display: none; }
+  .crumbs--dark { color: var(--n-600); }
+  .crumbs--dark [aria-current] { color: var(--n-800); }
+  .plain__tags { margin-top: 48px; text-align: center; color: var(--brand-orange); }
+  .plain__h1 { margin-top: 16px; text-align: center; color: var(--n-800); }
+  .plain__video { display: block; width: 100%; margin-top: 40px; aspect-ratio: 16 / 9; background: var(--n-900); clip-path: polygon(0 40px, 40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%); }
+  .plain__list { max-width: 794px; margin: 40px auto 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 16px; line-height: 1.5; color: var(--n-800); }
+
+  /* ---------- numbers ---------- */
+  .facts { padding: var(--block-pad) 0; overflow-x: clip; }
+  .facts__title, .facts__lead { text-align: center; color: var(--n-800); }
+  .facts__lead { max-width: 534px; margin: 24px auto 0; font-size: 15px; }
+
+  /* ---------- gallery ---------- */
+  .gal { padding: 0 0 var(--block-pad); }
+  .gal__title, .gal__lead { text-align: center; color: var(--n-800); }
+  .gal__lead { max-width: 480px; margin: 24px auto 0; font-size: 15px; }
+  .gal__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 48px 0 0; padding: 0; list-style: none; }
+  .gal__tile { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; background: var(--n-200);
+    clip-path: polygon(0 26px, 26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+  .gal__tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .8s var(--ease-out); }
+  .gal__tile:hover img { transform: scale(1.05); }
+  .gal__tile:focus-visible { outline: 3px solid var(--brand-orange); outline-offset: 3px; }
+  .gal__play { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; background: var(--brand-orange); clip-path: polygon(0 17.9%, 17.8% 0, 100% 0, 100% 80.7%, 82.2% 100%, 0 100%); }
+  .gal__play::after { content: ''; position: absolute; left: 19px; top: 15px; border-left: 14px solid var(--white); border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  .gal__more { position: absolute; inset: 0; display: grid; place-items: center; font-size: 44px; font-weight: 700; letter-spacing: -.04em; color: var(--white); background: rgba(36,36,36,.72); }
+
+  /* ---------- phones ---------- */
+  @media (max-width: 767px) {
+    .tour__shade { background: linear-gradient(0deg, rgba(20,20,20,.75) 0%, rgba(20,20,20,0) 55%); }
+    .tour__intro { padding-left: 16px; padding-right: 16px; }
+    .tour__intro .crumbs { left: 16px; top: 16px; font-size: 11px; }
+    .tour__lead { font-size: 15px; margin-top: 16px; }
+    .tour__cue { margin-top: 28px; }
+    .tour__nav { display: none; }
+    .tour__state { left: 16px; top: 76px; }
+    .tour__cards { left: 16px; bottom: 40px; width: calc(100% - 32px); }
+    .tour__card { padding: 22px 22px 24px; clip-path: polygon(0 18px, 18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); }
+    .tour__no span:first-child { width: 40px; height: 40px; font-size: 17px; }
+    .tour__title { margin-top: 12px; font-size: 28px; }
+    .tour__text { margin-top: 10px; font-size: 14px; }
+    .tour__bar { left: 16px; right: 16px; bottom: 20px; height: 3px; gap: 3px; }
+    .plain__video { clip-path: polygon(0 20px, 20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%); }
+    .gal__grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 32px; }
+    .gal__tile { clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+    .gal__more { font-size: 32px; }
+  }
+</style>

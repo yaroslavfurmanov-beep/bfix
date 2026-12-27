@@ -1,0 +1,248 @@
+---
+/** Project page for small jobs: hero photo, before / after photos that open the gallery, key numbers, optional steps. */
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import WhatsApp from './WhatsApp.astro';
+import Contact from './Contact.astro';
+import Bricks from './Bricks.astro';
+import Button from './Button.astro';
+import Lightbox from './Lightbox.astro';
+import StatCards from './StatCards.astro';
+import { asset } from '../lib/asset';
+import { reviews } from '../data/content';
+import type { SmallProject } from '../data/projects';
+import eye from '../icons/eye.svg?raw';
+import clock from '../icons/pj/clock.svg?raw';
+import broom from '../icons/pj/broom.svg?raw';
+import dollar from '../icons/pj/dollar.svg?raw';
+
+interface Props { project: SmallProject }
+const { project: p } = Astro.props;
+const stats = [
+  { icon: clock, value: p.time, note: p.timeNote },
+  { icon: broom, value: p.doneShort, note: p.doneNote },
+  { icon: dollar, value: p.cost, note: p.costNote },
+];
+const gallery = p.gallery;
+// a thumb opens the gallery at `at` (defaults to its own position)
+const thumbs = p.thumbs.map((t, i) => ({ ...t, index: t.at ?? i }));
+const review = reviews.find((r) => r.name === 'Jeff S.')!;
+const steps = p.steps ?? [];
+const many = gallery.length > thumbs.length;
+const count = `${gallery.length} ${gallery.some((g) => g.type === 'video') ? 'photos & videos' : 'photos'}`;
+
+const bricksA: [number, number][] = [[-150, 560], [32, 560], [-59, 625], [-150, 690]];
+const bricksB: [number, number][] = [[1190, 560], [1372, 560], [1281, 625], [1099, 625], [1190, 690]];
+const bricksC: [number, number][] = [[-120, 0], [62, 0], [-29, 65], [1190, 30], [1372, 30], [1281, 95]];
+---
+<Base title={`${p.name} — BFIX project`} description={p.lead} image={p.hero}>
+  <Header />
+  <main>
+    <!-- ============ 1. hero photo, before / in process / after, key numbers ============ -->
+    <section class="pj-top" id="top">
+      <div class="wrap">
+        <Bricks bricks={bricksA} origin={[0, 0]} />
+        <Bricks bricks={bricksB} origin={[0, 0]} />
+
+        <nav class="crumbs t-label" aria-label="Breadcrumbs">
+          <a class="link" href={asset('/')}>Home</a><span>/</span><a class="link" href={asset('/portfolio/')}>Portfolio</a><span>/</span><span aria-current="page">{p.crumb}</span>
+        </nav>
+
+        <div class="pj-visual">
+          <figure class="pj-hero" data-reveal>
+            <img src={p.hero} alt={p.name} style={p.heroPos ? `object-position:${p.heroPos}` : undefined} width="1200" height="440" fetchpriority="high" />
+            <figcaption class="pj-hero__cap">
+              <p class="t-label pj-hero__tags">{p.tags}</p>
+              <h1 class="t-h1 pj-hero__title" data-split>{p.title[0]}<br /><b class="w7">{p.title[1]}</b></h1>
+            </figcaption>
+          </figure>
+
+          <ul class="thumbs" aria-label="Project photos">
+            {thumbs.map((t) => (
+              <li>
+                <button class="thumb" type="button" data-open-gallery={t.index} aria-label={`${t.label} — open the project gallery (${count})`}>
+                  <img src={t.src} alt="" width="320" height="169" loading="eager" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button class="gal-hint t-label" type="button" data-open-gallery="0">
+            <span class="gal-hint__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" /></svg></span>
+            <span class="gal-hint__d">Click a photo to open the gallery</span><span class="gal-hint__m">Tap a photo to {many ? <>see all <b>{count}</b></> : 'view it full screen'}</span>
+            {many && <span class="gal-hint__n">· {count}</span>}
+          </button>
+        </div>
+
+        <header class="pj-title">
+          <p class="t-body pj-title__lead" data-reveal>{p.lead}</p>
+        </header>
+
+        <StatCards items={stats} />
+      </div>
+    </section>
+
+    <!-- ============ 2. how it went ============ -->
+    <section class="pj-story">
+      <div class="wrap">
+        <Bricks bricks={bricksC} origin={[0, 0]} />
+        {steps.length > 0 && (
+          <Fragment>
+        <h2 class="t-h1 pj-story__title" data-reveal>How it<br /><b class="w7">came together</b></h2>
+
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li class={`step${i % 2 ? ' step--flip' : ''}`}>
+              <div class={`step__media step__media--${s.images.length}`} data-reveal={i % 2 ? 'right' : 'left'}>
+                {s.images.map((im) => <img class="cut" src={im} alt={s.title.replace('|', ' ')} loading="lazy" />)}
+              </div>
+              <div class="step__body" data-reveal>
+                <p class="step__num ch-tile"><svg viewBox="0 0 58 58" aria-hidden="true"><polygon points="0,10.37 10.34,0 58,0 58,46.83 47.66,58 0,58" /></svg><span>{String(i + 1).padStart(2, '0')}</span></p>
+                <h3 class="step__title">{s.title.split('|').map((l, k) => <>{k > 0 && <br />}{l}</>)}</h3>
+                <p class="t-body step__text">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+          </Fragment>
+        )}
+
+        <div class={`pj-end${steps.length ? '' : ' pj-end--solo'}`}>
+          <figure class="quote" data-reveal>
+            <svg class="quote__mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V20.6C0 8.6 6.3 1.7 18.8 0l1.9 5.4C13.6 7 10.3 11 10.3 17.3H19V36H0Zm28.7 0V20.6C28.7 8.6 35 1.7 47.5 0l1.9 5.4c-7.1 1.6-10.4 5.6-10.4 11.9h8.7V36H28.7Z" /></svg>
+            <p class="t-label quote__eyebrow">What clients say about working with Bogdan</p>
+            <blockquote class="quote__text">{review.text.replace(/\n+/g, ' ')}</blockquote>
+            <figcaption class="quote__who"><b>{review.name}</b> · verified review on RabbitTask · {review.date}</figcaption>
+          </figure>
+
+          <article class="next" data-reveal>
+            <a class="next__media" href={p.next.href} aria-label={p.next.title}>
+              <img class="cut" src={p.next.image} alt="" loading="lazy" />
+            </a>
+            <p class="t-label next__tags">{p.next.tags}</p>
+            <h3 class="t-h3 next__title">{p.next.title}</h3>
+            <Button href={p.next.href} variant="orange" class="next__btn"><Fragment set:html={eye} />See the project</Button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. form + contact me direct (same as the home page) ============ -->
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsApp />
+
+  <Lightbox items={gallery} />
+</Base>
+
+<script>
+  import '../scripts/animations';
+</script>
+
+<style>
+  /* ---------- block 1 ---------- */
+  .pj-top { padding: 32px 0 var(--block-pad); overflow-x: clip; }
+  .crumbs { display: flex; gap: 10px; color: var(--n-600); }
+  .crumbs [aria-current] { color: var(--n-800); }
+
+  .pj-visual { position: relative; margin-top: 24px; }
+  .pj-hero { position: relative; margin: 0; overflow: hidden;
+    clip-path: polygon(0 40px, 40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%); }
+  .pj-hero img { display: block; width: 100%; height: 440px; object-fit: cover; object-position: 50% 60%; }
+  .pj-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,20,.15) 0%, rgba(20,20,20,.45) 55%, rgba(20,20,20,.7) 100%); pointer-events: none; }
+  .pj-hero__cap { position: absolute; left: 0; right: 0; bottom: 100px; z-index: 1; padding: 0 40px; text-align: center; color: var(--white); text-shadow: 0 2px 16px rgba(0,0,0,.3); }
+  .pj-hero__title { margin-top: 16px; color: var(--white); }
+  .pj-hero__tags { color: var(--white); }
+
+  .thumbs { position: relative; z-index: 2; display: flex; justify-content: center; gap: 14px; margin: -55px 0 0; padding: 0; list-style: none; }
+  .thumb {
+    position: relative; display: block; width: 320px; height: 169px; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; background: var(--n-200);
+    clip-path: polygon(0 26px, 26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+    transition: transform .4s var(--ease-out);
+  }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
+  .thumb:hover { transform: translateY(-4px); }
+  .thumb:hover img { transform: scale(1.05); }
+  .thumb:focus-visible { outline: 3px solid var(--brand-orange); outline-offset: 3px; }
+
+  .gal-hint { display: flex; align-items: center; gap: 10px; margin: 20px auto 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--n-600); transition: color .2s; }
+  .gal-hint:hover { color: var(--n-800); }
+  .gal-hint__icon { display: grid; place-items: center; width: 28px; height: 28px; color: var(--white); background: var(--brand-orange);
+    clip-path: polygon(0 7px, 7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%); }
+  .gal-hint__n { color: var(--brand-orange); }
+  .gal-hint__m { display: none; }
+  .gal-hint:focus-visible { outline: 2px solid var(--n-800); outline-offset: 4px; }
+  .pj-title { margin-top: 48px; text-align: center; }
+  .pj-title__lead { max-width: 534px; margin: 0 auto; font-size: 15px; color: var(--n-800); }
+
+
+  /* ---------- block 2 ---------- */
+  .pj-story { padding: var(--block-pad) 0; overflow-x: clip; }
+  .pj-story__title { text-align: center; color: var(--n-800); }
+  .steps { display: flex; flex-direction: column; gap: 96px; margin: 72px 0 0; padding: 0; list-style: none; }
+  .step { display: grid; grid-template-columns: 702px 1fr; column-gap: 96px; align-items: center; }
+  .step--flip { grid-template-columns: 1fr 702px; }
+  .step--flip .step__media { order: 2; }
+  .step--flip .step__body { padding-left: 0; }
+  .step__media { display: grid; gap: 16px; }
+  .step__media img { display: block; width: 100%; height: 420px; object-fit: cover; }
+  .step__media--2 { grid-template-columns: 1fr 1fr; }
+  .step__media--3 { grid-template-columns: 1fr 1fr; }
+  .step__media--3 img:first-child { grid-column: 1 / -1; }
+  .step__media--3 img { height: 280px; }
+  .step__body { max-width: 432px; }
+  .step__num { position: relative; display: grid; place-items: center; width: 58px; height: 58px; margin: 0; filter: drop-shadow(0 1.65px 11px rgba(222, 82, 34, .3)); }
+  .step__num svg { position: absolute; inset: 0; fill: var(--brand-orange); }
+  .step__num span { position: relative; font-size: 24px; font-weight: 700; letter-spacing: -0.04em; color: var(--n-100); }
+  .step__title { margin-top: 16px; font-size: 48px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; text-transform: uppercase; color: var(--n-800); }
+  .step__text { margin-top: 16px; font-size: 15px; line-height: 1.4; color: var(--n-800); }
+
+  .pj-end--solo { margin-top: 0 !important; }
+  .pj-end { display: grid; grid-template-columns: 723px 390px; justify-content: space-between; align-items: center; margin-top: 128px; }
+  .quote { position: relative; margin: 0; }
+  .quote__mark { width: 48px; height: 36px; fill: var(--brand-orange); }
+  .quote__eyebrow { margin-top: 24px; color: var(--n-600); }
+  .quote__text { margin: 16px 0 0; font-size: 28px; line-height: 1.3; letter-spacing: -0.03em; font-weight: 500; color: var(--n-800); }
+  .quote__who { margin-top: 24px; font-size: 14px; color: var(--n-600); }
+  .quote__who b { color: var(--n-800); }
+
+  .next__media { display: block; overflow: hidden; }
+  .next__media img { --cx: 25.5px; --cy: 26px; display: block; width: 100%; height: 389px; object-fit: cover; transition: transform .8s var(--ease-out); }
+  .next__media:hover img { transform: scale(1.04); }
+  .next__tags { margin-top: 16px; color: var(--n-600); }
+  .next__title { margin-top: 4px; color: var(--n-800); }
+  .next :global(.next__btn) { margin-top: 16px; }
+
+  /* ---------- phones ---------- */
+  @media (max-width: 767px) {
+    .pj-top { padding-top: 20px; }
+    .pj-visual { margin-top: 16px; }
+    .pj-hero { clip-path: polygon(0 24px, 24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%); }
+    .pj-hero img { height: 380px; }
+    .pj-hero__cap { bottom: 64px; padding: 0 16px; }
+    .pj-hero__tags { font-size: 11px; }
+    .pj-hero__title { margin-top: 10px; }
+    .thumbs { gap: 8px; margin-top: -40px; padding: 0 8px; }
+    .thumbs li { flex: 1; min-width: 0; }
+    .thumb { width: 100%; height: auto; aspect-ratio: 320 / 220; clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+    .gal-hint { margin-top: 16px; gap: 8px; font-size: 12px; white-space: nowrap; }
+    .gal-hint__icon { width: 24px; height: 24px; }
+    .gal-hint__d { display: none; }
+    .gal-hint__m { display: inline; }
+    .gal-hint__m b { color: var(--brand-orange); font-weight: inherit; }
+    .gal-hint__n { display: none; }
+    .pj-title { margin-top: 32px; }
+    .steps { gap: 56px; margin-top: 40px; }
+    .step, .step--flip { display: flex; flex-direction: column; gap: 20px; }
+    .step--flip .step__media { order: 0; }
+    .step__media { width: 100%; }
+    .step__media img, .step__media--3 img { height: auto; aspect-ratio: 4 / 3; }
+    .step__media--2 img { aspect-ratio: 343 / 420; }
+    .step__title { font-size: 34px; }
+    .pj-end { display: flex; flex-direction: column; gap: 56px; margin-top: 72px; }
+    .quote__text { font-size: 21px; }
+    .next { width: 100%; }
+    .next__media img { height: auto; aspect-ratio: 1; }
+  }
+</style>

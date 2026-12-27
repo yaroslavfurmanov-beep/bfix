@@ -1,0 +1,40 @@
+---
+/** Three dark cards with an orange icon tile: time / what was done / cost. */
+import cardBg from '../icons/pj/card-dark.svg?raw';
+interface Props { items: { icon: string; value: string; note: string }[] }
+const { items: stats } = Astro.props;
+---
+  <ul class="stats">
+    {stats.map((s) => (
+      <li class="stat" data-reveal>
+        <span class="stat__bg" set:html={cardBg} />
+        <span class="stat__tile ch-tile">
+          <svg class="stat__tile-shape" viewBox="0 0 108 108" aria-hidden="true"><polygon points="0,19.3 19.3,0 108,0 108,87.2 88.7,108 0,108" /></svg>
+          <span class="stat__icon" set:html={s.icon} />
+        </span>
+        <p class="stat__value w6">{s.value}</p>
+        <p class="stat__note">{s.note}</p>
+      </li>
+    ))}
+  </ul>
+
+<style>
+  .stats { display: grid; grid-template-columns: repeat(3, 389px); justify-content: space-between; align-items: start; margin: 56px 0 0; padding: 0; list-style: none; }
+  .stat { position: relative; display: flex; flex-direction: column; align-items: center; height: 244px; padding: 132px 38px 0; text-align: center; }
+  .stat:nth-child(2) { margin-top: 46px; }
+  .stat__bg { position: absolute; left: 0; right: 0; bottom: 0; height: 178px; }
+  .stat__bg :global(svg) { display: block; width: 100%; height: 100%; }
+  .stat__tile { position: absolute; top: 0; left: 50%; display: grid; place-items: center; width: 108px; height: 108px; margin-left: -54px; filter: drop-shadow(0 3px 20px rgba(222, 82, 34, .3)); }
+  .stat__tile-shape { position: absolute; inset: 0; fill: var(--brand-orange); }
+  .stat__icon { position: relative; display: grid; color: var(--white); }
+  .stat__icon :global(svg) { width: 52px; height: 52px; }
+  .stat__value { position: relative; font-size: 32px; line-height: 1.1; letter-spacing: -0.04em; color: var(--n-100); }
+  .stat__note { position: relative; max-width: 314px; margin-top: 10px; font-size: 14px; line-height: 1.4; letter-spacing: -0.02em; color: #a4a4a4; }
+  @media (max-width: 767px) {
+    .stats { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; padding-bottom: 0; }
+    .stat { height: auto; min-height: 220px; padding: 120px 24px 32px; }
+    .stat:nth-child(2) { margin-top: 0; }
+    .stat__bg { height: auto; top: 66px; }
+    .stat__value { font-size: 28px; }
+  }
+</style>

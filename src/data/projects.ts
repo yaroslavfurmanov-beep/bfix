@@ -1,6 +1,34 @@
 import { asset } from '../lib/asset';
 
-/** Project page: Boca Raton full remodel (/projects/boca-raton/) */
+/**
+ * Two kinds of project page:
+ *  - small jobs  → components/ProjectSmall.astro (SmallProject below)
+ *  - big projects → components/ProjectBig.astro: the scroll-driven video walkthrough IS the project page
+ *    (chapters in ./tours.ts; numbers and gallery come from the object here)
+ */
+export interface GalleryItem { type: 'image' | 'video'; src: string; poster?: string; alt: string }
+export interface SmallProject {
+  slug: string;
+  /** one line: <title>, cards, share preview */
+  name: string;
+  /** H1: light line + bold line */
+  title: [string, string];
+  crumb: string;
+  tags: string;
+  lead: string;
+  hero: string;
+  heroPos?: string;
+  time: string; timeNote: string;
+  doneShort: string; doneNote: string;
+  cost: string; costNote: string;
+  /** photos under the hero; each opens the gallery */
+  thumbs: { src: string; label: string; at?: number }[];
+  steps?: { title: string; images: string[]; text: string }[];
+  gallery: GalleryItem[];
+  next: { title: string; tags: string; image: string; href: string };
+}
+
+/** Big project: Boca Raton full remodel (/projects/boca-raton/) */
 export const bocaProject = {
   title: 'Full home remodel',
   place: 'Boca Raton',
@@ -69,5 +97,45 @@ export const bocaProject = {
     tags: 'house flip / exterior',
     image: asset('/img/project-jupiter.webp'),
     href: asset('/portfolio/?type=exterior'),
+  },
+};
+
+const boca = (n: string) => asset(`/img/boca/${n}.webp`);
+/** Boca Raton gallery as full URLs, for the popup gallery */
+export const bocaGallery: GalleryItem[] = bocaProject.gallery.map((g) =>
+  g.video
+    ? { type: 'video', src: asset(`/video/boca/${g.video}.mp4`), poster: asset(`/video/boca/${g.video}.webp`), alt: g.alt }
+    : { type: 'image', src: boca(g.src!), alt: g.alt },
+);
+
+/** Small job: balcony deck (/projects/balcony-deck/) */
+const balcony = (n: string) => asset(`/img/balcony/${n}.webp`);
+export const balconyProject: SmallProject = {
+  slug: 'balcony-deck',
+  name: 'Balcony deck restored',
+  title: ['Balcony deck', 'restored'],
+  crumb: 'Balcony deck',
+  tags: 'exterior / repairs / paint',
+  lead: 'A weathered balcony deck with rotten, splitting boards. The bad boards came out, the deck was sanded and refinished, and it was ready to use again the same evening.',
+  hero: balcony('hero'),
+  time: 'One day',
+  timeNote: 'Started in the morning, finished the same evening.',
+  doneShort: 'Deck restored',
+  doneNote: 'Rotten boards replaced, the whole deck sanded and refinished.',
+  cost: 'On request',
+  costNote: 'Every job gets a written price up front. Ask me about a job like this one.',
+  thumbs: [
+    { src: balcony('before-thumb'), label: 'Before' },
+    { src: balcony('after-thumb'), label: 'After' },
+  ],
+  gallery: [
+    { type: 'image', src: balcony('before'), alt: 'Balcony deck before: worn finish and rotten boards' },
+    { type: 'image', src: balcony('after'), alt: 'Balcony deck after: boards replaced, sanded and refinished' },
+  ],
+  next: {
+    title: 'Full home remodel in Boca Raton',
+    tags: 'full renovation / video walkthrough',
+    image: asset('/img/project-featured.webp'),
+    href: asset('/projects/boca-raton/'),
   },
 };
